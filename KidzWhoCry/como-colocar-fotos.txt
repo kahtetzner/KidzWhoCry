@@ -1,0 +1,89 @@
+========================================================================
+COMO COLOCAR FOTOS NA ABA "FOTOS" — SITE KIDZWHOCRY
+========================================================================
+
+1. PREPARE E SALVE SUAS FOTOS NA PASTA "img"
+------------------------------------------------------------------------
+- Escolha as fotos que você quer exibir no site (formatos .jpg, .jpeg,
+  .png ou .webp).
+- Renomeie os arquivos sem espaços ou acentos para evitar erros no
+  navegador. Exemplos:
+    foto-01.jpg
+    show-limeira.jpg
+    estudio-01.png
+- Copie essas imagens para dentro da pasta "img/" do seu site (a mesma
+  pasta onde já estão "kidzwhocry-logo.png", "apenas-sentimentos.png",
+  etc.).
+
+Dica: Como as molduras das Polaroids são quadradas (proporção 1:1), o
+site ajusta automaticamente usando "object-fit: cover" (corta as bordas
+sem distorcer a imagem).
+
+
+2. ABRA O ARQUIVO "fotos.html" PARA EDITAR
+------------------------------------------------------------------------
+- Clique com o botão direito em "fotos.html" e abra com o Bloco de
+  Notas, VS Code ou qualquer editor de texto/código.
+- Logo no começo da seção de fotos, você pode apagar a linha:
+    <p>Em breve</p>
+  (ou trocar por uma descrição curta, como "Arquivo visual").
+
+
+3. SUBSTITUA OS QUADROS VAZIOS ([ 01 ], [ 02 ]...) PELAS SUAS FOTOS
+------------------------------------------------------------------------
+No arquivo "fotos.html", cada Polaroid tem esta estrutura:
+
+      <article class="polaroid">
+        <div class="polaroid-foto">
+          <div class="polaroid-vazia">[ 01 ]</div>
+        </div>
+        <div class="polaroid-legenda">
+          <span class="polaroid-titulo">Em breve</span>
+          <span class="polaroid-sub">KidzWhoCry</span>
+        </div>
+      </article>
+
+Para colocar a sua primeira foto:
+1) Apague a linha:
+     <div class="polaroid-vazia">[ 01 ]</div>
+2) Coloque no lugar dela:
+     <img src="img/foto-01.jpg" alt="Descrição da foto">
+   (troque "foto-01.jpg" pelo nome exato do arquivo que você salvou na
+   pasta "img/").
+3) Edite o título e o subtítulo da Polaroid logo abaixo:
+     <span class="polaroid-titulo">Bastidores #01</span>
+     <span class="polaroid-sub">2026</span>
+
+Exemplo completo de como uma Polaroid pronta deve ficar:
+
+      <article class="polaroid">
+        <div class="polaroid-foto">
+          <img src="img/foto-01.jpg" alt="Bastidores #01">
+        </div>
+        <div class="polaroid-legenda">
+          <span class="polaroid-titulo">Bastidores #01</span>
+          <span class="polaroid-sub">KidzWhoCry — 2026</span>
+        </div>
+      </article>
+
+
+4. COMO ADICIONAR MAIS POLAROIDS (ALÉM DAS 4 INICIAIS)
+------------------------------------------------------------------------
+- Copie um bloco inteiro de <article class="polaroid"> até </article>.
+- Cole logo abaixo do último </article> (antes de fechar </section>).
+- Troque o caminho da imagem (src="img/nova-foto.jpg"), o título e o
+  subtítulo.
+- O layout em grade de 2 colunas e a inclinação alternada das
+  Polaroids funcionam automaticamente para quantas fotos você quiser.
+
+
+5. COMO TESTAR ANTES DE PUBLICAR
+------------------------------------------------------------------------
+- Salve o arquivo "fotos.html" (Ctrl + S).
+- Dê dois cliques em "fotos.html" para abrir no navegador e conferir se
+  todas as imagens carregaram corretamente.
+- Se alguma foto aparecer quebrada, verifique se:
+  a) O arquivo realmente está dentro da pasta "img/";
+  b) O nome e a extensão (.jpg, .png, etc.) no código estão idênticos
+     ao nome do arquivo (inclusive letras maiúsculas e minúsculas).
+========================================================================

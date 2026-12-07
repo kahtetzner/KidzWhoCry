@@ -1,0 +1,771 @@
+/* Estilos - KidzWhoCry */
+
+:root {
+  --bg: #060607;
+  --texto: #dad7d0;
+  --texto-suave: #75726c;
+  --linha: #1c1c21;
+  --vermelho: #9c1f22;
+  --polaroid-papel: #eae6dd;
+  --polaroid-tinta: #141414;
+  --polaroid-sub: #4a4843;
+  --fonte-mono: 'Space Mono', 'Courier New', monospace;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--texto);
+  font-family: var(--fonte-mono);
+  font-size: 14px;
+  line-height: 1.5;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+
+/* ==========================================================================
+   BACKGROUND DE NUVEM ÚNICA CONTÍNUA + GRANULADO (TODAS AS PÁGINAS EXCETO ÁLBUM)
+   ========================================================================== */
+body:not(.pagina-album) {
+  background-color: #060607;
+  overflow-x: hidden;
+}
+
+body:not(.pagina-album)::before {
+  content: "";
+  position: fixed;
+  inset: -16%;
+  z-index: 0;
+  pointer-events: none;
+  background-repeat: no-repeat;
+  background-position: center center;
+  background-size: 100% 100%;
+  background-image:
+    radial-gradient(ellipse 56% 44% at 24% 26%, rgba(44, 44, 52, 0.34) 0%, rgba(6, 6, 7, 0) 74%),
+    radial-gradient(ellipse 60% 46% at 76% 36%, rgba(36, 36, 43, 0.30) 0%, rgba(6, 6, 7, 0) 76%),
+    radial-gradient(ellipse 66% 50% at 48% 74%, rgba(42, 40, 48, 0.28) 0%, rgba(6, 6, 7, 0) 76%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1400' height='1400' viewBox='0 0 1400 1400' preserveAspectRatio='none'%3E%3Cfilter id='nuvem' x='-15%25' y='-15%25' width='130%25' height='130%25' color-interpolation-filters='sRGB'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.0055 0.0075' numOctaves='5' seed='11'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 0.20  0 0 0 0 0.20  0 0 0 0 0.23  0 0 0 0.30 0'/%3E%3C/filter%3E%3Crect x='-100' y='-100' width='1600' height='1600' filter='url(%23nuvem)'/%3E%3C/svg%3E");
+  opacity: 0.78;
+  will-change: transform;
+  animation: nuvemSuave 44s ease-in-out infinite alternate;
+}
+
+body:not(.pagina-album)::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-repeat: repeat;
+  background-size: 256px 256px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='256' height='256' viewBox='0 0 256 256'%3E%3Cfilter id='grao' x='-10%25' y='-10%25' width='120%25' height='120%25' color-interpolation-filters='sRGB'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='256' height='256' filter='url(%23grao)' opacity='0.55'/%3E%3C/svg%3E");
+  opacity: 0.05;
+}
+
+@keyframes nuvemSuave {
+  0% {
+    transform: translate3d(-1%, -0.8%, 0) scale(1.02);
+  }
+  35% {
+    transform: translate3d(0.6%, -1.1%, 0) scale(1.035);
+  }
+  70% {
+    transform: translate3d(1.1%, 0.8%, 0) scale(1.025);
+  }
+  100% {
+    transform: translate3d(-0.5%, 1%, 0) scale(1.04);
+  }
+}
+
+header,
+main,
+footer {
+  position: relative;
+  z-index: 1;
+}
+
+main {
+  flex: 1;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.container {
+  width: 100%;
+  max-width: 740px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* Topo simples estilo arquivo Odd Future */
+.topo {
+  padding: 20px 0 18px 0;
+  border-bottom: 1px solid var(--linha);
+  text-align: center;
+}
+
+/* Topo da página inicial: botões bem em cima + nome do grupo */
+.topo-inicio {
+  padding: 14px 0 16px 0;
+}
+
+.topo-inicio .nav-simples {
+  margin-top: 0;
+  margin-bottom: 12px;
+}
+
+.topo-titulo {
+  font-size: 1.35rem;
+  font-weight: 700;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+}
+
+/* ==========================================================================
+   BOTÕES DE NAVEGAÇÃO PARA CADA ÁREA DO SITE
+   ========================================================================== */
+.nav-simples {
+  margin-top: 14px;
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.btn-area {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px 14px;
+  background-color: rgba(12, 12, 15, 0.92);
+  color: var(--texto-suave);
+  border: 1px solid #2a2a32;
+  box-shadow: 2px 2px 0 #16161b;
+  font-family: var(--fonte-mono);
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 1.4px;
+  text-transform: uppercase;
+  transition: transform 0.16s ease, border-color 0.16s ease, background-color 0.16s ease, color 0.16s ease, box-shadow 0.16s ease;
+}
+
+.btn-area:hover {
+  color: #ffffff;
+  border-color: var(--vermelho);
+  background-color: #120d0e;
+  box-shadow: 2px 2px 0 var(--vermelho);
+  transform: translate(-1px, -1px);
+}
+
+.btn-area.ativo {
+  color: #ffffff;
+  border-color: var(--vermelho);
+  background-color: rgba(156, 31, 34, 0.18);
+  box-shadow: 2px 2px 0 var(--vermelho);
+}
+
+/* Conteúdo principal */
+.secao {
+  padding: 38px 0 56px 0;
+}
+
+.secao-inicio {
+  padding-top: 0;
+  padding-bottom: 64px;
+}
+
+.cabecalho-pagina {
+  margin-bottom: 28px;
+  text-align: center;
+}
+
+.cabecalho-pagina h1 {
+  font-size: 1.05rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.cabecalho-pagina p {
+  font-size: 0.78rem;
+  color: var(--texto-suave);
+  margin-top: 4px;
+}
+
+.link-simples {
+  display: inline-block;
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--texto);
+  border-bottom: 1px solid var(--vermelho);
+  padding-bottom: 1px;
+}
+
+.link-simples:hover {
+  color: #ffffff;
+  border-bottom-color: #ffffff;
+}
+
+/* ==========================================================================
+   PÁGINA INICIAL: Lançamento ocupa a tela inteira; redes só ao rolar
+   ========================================================================== */
+.hero-lancamento {
+  width: 100%;
+  min-height: calc(100vh - 92px);
+  min-height: calc(100dvh - 92px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 20px 0 28px 0;
+}
+
+.home-bloco-titulo {
+  font-size: 0.78rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--texto-suave);
+  text-align: center;
+  margin-bottom: 18px;
+}
+
+.home-redes {
+  width: 100%;
+  padding-top: 38px;
+  border-top: 1px solid var(--linha);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* ==========================================================================
+   ESTRUTURA DE CARDS DOS INTEGRANTES (YOUTUBE + SPOTIFY)
+   ========================================================================== */
+.grade-integrantes {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+.card-integrante {
+  background-color: rgba(11, 11, 14, 0.94);
+  border: 1px solid #23232a;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.65);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.card-integrante:hover {
+  border-color: #3a3a44;
+  transform: translateY(-2px);
+}
+
+.card-integrante-topo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 7px 12px;
+  border-bottom: 1px solid var(--linha);
+  background-color: #09090b;
+  font-size: 0.68rem;
+  letter-spacing: 1.5px;
+  color: var(--texto-suave);
+  text-transform: uppercase;
+}
+
+.card-integrante-ponto {
+  width: 6px;
+  height: 6px;
+  background-color: var(--vermelho);
+  display: inline-block;
+}
+
+.card-integrante-identidade {
+  padding: 14px 12px 12px 12px;
+  border-bottom: 1px solid var(--linha);
+}
+
+.card-integrante-nome {
+  display: block;
+  font-size: 0.98rem;
+  font-weight: 700;
+  color: var(--texto);
+  letter-spacing: 0.6px;
+}
+
+.card-integrante-arroba {
+  display: block;
+  margin-top: 2px;
+  font-size: 0.72rem;
+  color: var(--texto-suave);
+}
+
+.card-integrante-acoes {
+  padding: 10px 12px 12px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.btn-plataforma {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 10px;
+  background-color: #08080a;
+  border: 1px solid #24242c;
+  font-size: 0.74rem;
+  transition: border-color 0.18s ease, background-color 0.18s ease, color 0.18s ease;
+}
+
+.btn-plataforma-esq {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.btn-plataforma-icone {
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+  color: var(--texto-suave);
+  transition: color 0.18s ease;
+}
+
+.btn-plataforma-info {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.2;
+}
+
+.btn-plataforma-nome {
+  font-weight: 700;
+  color: var(--texto);
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  font-size: 0.72rem;
+}
+
+.btn-plataforma-sub {
+  font-size: 0.65rem;
+  color: var(--texto-suave);
+}
+
+.btn-plataforma-seta {
+  color: var(--texto-suave);
+  font-weight: 700;
+  transition: transform 0.18s ease, color 0.18s ease;
+}
+
+.btn-plataforma.yt:hover {
+  border-color: var(--vermelho);
+  background-color: rgba(156, 31, 34, 0.14);
+}
+
+.btn-plataforma.yt:hover .btn-plataforma-icone,
+.btn-plataforma.yt:hover .btn-plataforma-seta {
+  color: #ffffff;
+}
+
+.btn-plataforma.sp:hover {
+  border-color: #dad7d0;
+  background-color: rgba(218, 215, 208, 0.08);
+}
+
+.btn-plataforma.sp:hover .btn-plataforma-icone,
+.btn-plataforma.sp:hover .btn-plataforma-seta {
+  color: #ffffff;
+}
+
+.btn-plataforma.ig:hover {
+  border-color: #dad7d0;
+  background-color: rgba(218, 215, 208, 0.08);
+}
+
+.btn-plataforma.ig:hover .btn-plataforma-icone,
+.btn-plataforma.ig:hover .btn-plataforma-seta {
+  color: #ffffff;
+}
+
+.btn-plataforma:hover .btn-plataforma-seta {
+  transform: translate(2px, -2px);
+}
+
+/* ==========================================================================
+   POLAROIDS (Início, Discografia e Fotos)
+   ========================================================================== */
+.grade-polaroid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 32px 26px;
+  align-items: start;
+}
+
+.polaroid {
+  background-color: var(--polaroid-papel);
+  color: var(--polaroid-tinta);
+  padding: 12px 12px 18px 12px;
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.75);
+  transition: transform 0.2s ease;
+}
+
+.polaroid:nth-child(odd) {
+  transform: rotate(-1.2deg);
+}
+
+.polaroid:nth-child(even) {
+  transform: rotate(1.1deg);
+}
+
+.polaroid:hover {
+  transform: rotate(0deg) scale(1.015);
+}
+
+.polaroid-unica {
+  max-width: 340px;
+  width: 100%;
+  margin: 0 auto;
+  transform: rotate(-0.6deg);
+}
+
+.polaroid-unica:hover {
+  transform: rotate(0deg);
+}
+
+/* Polaroid em tamanho de tela na página inicial */
+.polaroid-destaque {
+  width: min(88vw, 54vh, 520px);
+  max-width: 100%;
+  margin: 0 auto;
+  padding: 15px 15px 22px 15px;
+  transform: rotate(-0.8deg);
+  box-shadow: 0 18px 42px rgba(0, 0, 0, 0.9);
+}
+
+.polaroid-destaque:hover {
+  transform: rotate(0deg) scale(1.01);
+}
+
+.polaroid-destaque .polaroid-titulo {
+  font-size: 1.08rem;
+}
+
+.polaroid-destaque .polaroid-sub {
+  font-size: 0.84rem;
+}
+
+.polaroid-destaque .polaroid-acoes {
+  margin-top: 12px;
+  font-size: 0.8rem;
+}
+
+.polaroid-foto {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  background-color: #111113;
+  overflow: hidden;
+  border: 1px solid rgba(0, 0, 0, 0.14);
+}
+
+.polaroid-foto img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.polaroid-vazia {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #121215;
+  color: #5c5a55;
+  font-size: 0.8rem;
+  letter-spacing: 2px;
+}
+
+.polaroid-legenda {
+  padding-top: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.polaroid-titulo {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--polaroid-tinta);
+  line-height: 1.25;
+}
+
+.polaroid-sub {
+  font-size: 0.76rem;
+  color: var(--polaroid-sub);
+}
+
+.polaroid-acoes {
+  margin-top: 8px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.74rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+}
+
+.polaroid-acoes a {
+  color: var(--polaroid-tinta);
+  border-bottom: 1px solid var(--polaroid-tinta);
+}
+
+.polaroid-acoes a:hover {
+  color: var(--vermelho);
+  border-bottom-color: var(--vermelho);
+}
+
+/* ==========================================================================
+   BOTÃO CAPA DE VINIL (Único botão para entrar no Spotify dentro do álbum)
+   ========================================================================== */
+.album-detalhe-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 32px;
+}
+
+.vinil-btn {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  cursor: pointer;
+  text-align: center;
+}
+
+.vinil-conjunto {
+  position: relative;
+  width: 170px;
+  height: 170px;
+  margin-right: 54px;
+}
+
+.vinil-capa {
+  position: relative;
+  z-index: 2;
+  width: 170px;
+  height: 170px;
+  background-color: #111114;
+  border: 1px solid #303038;
+  box-shadow: 4px 10px 22px rgba(0, 0, 0, 0.85), inset 0 0 0 1px rgba(255, 255, 255, 0.06);
+  overflow: hidden;
+  transition: transform 0.28s ease;
+}
+
+.vinil-capa img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: contrast(1.04) brightness(0.92);
+}
+
+.vinil-capa::after {
+  content: "";
+  position: absolute;
+  inset: 6px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  pointer-events: none;
+}
+
+.vinil-disco {
+  position: absolute;
+  top: 5px;
+  left: 58px;
+  z-index: 1;
+  width: 160px;
+  height: 160px;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle,
+      #0a0a0c 0 6px,
+      var(--vermelho) 7px 26px,
+      #1b1b20 27px 28px,
+      #09090b 29px 36px,
+      #15151a 37px 38px,
+      #08080a 39px 48px,
+      #15151a 49px 50px,
+      #08080a 51px 60px,
+      #15151a 61px 62px,
+      #08080a 63px 74px,
+      #222228 75px 80px
+    );
+  border: 1px solid #26262e;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.8);
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.vinil-btn:hover .vinil-disco {
+  transform: translateX(26px) rotate(42deg);
+}
+
+.vinil-btn:hover .vinil-capa {
+  transform: translateX(-4px);
+  border-color: var(--vermelho);
+}
+
+.vinil-legenda {
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 1.4px;
+  text-transform: uppercase;
+  color: var(--texto);
+  border-bottom: 1px solid var(--vermelho);
+  padding-bottom: 2px;
+}
+
+.vinil-btn:hover .vinil-legenda {
+  color: #ffffff;
+  border-bottom-color: #ffffff;
+}
+
+/* ==========================================================================
+   CLIPES (Thumbnail garantida + player sem Erro 153)
+   ========================================================================== */
+.lista-clipes {
+  display: flex;
+  flex-direction: column;
+  gap: 34px;
+  margin-bottom: 48px;
+}
+
+.clipe-item {
+  border-bottom: 1px solid var(--linha);
+  padding-bottom: 26px;
+}
+
+.clipe-topo {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.clipe-topo h2 {
+  font-size: 0.92rem;
+  font-weight: 700;
+}
+
+.video-box {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background-color: #0b0b0d;
+  border: 1px solid #222228;
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.video-thumb {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: brightness(0.88);
+  transition: filter 0.2s ease, transform 0.2s ease;
+}
+
+.video-box:hover .video-thumb {
+  filter: brightness(1);
+  transform: scale(1.01);
+}
+
+.video-play-btn {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background-color: rgba(6, 6, 7, 0.86);
+  color: var(--texto);
+  border: 1px solid var(--texto);
+  padding: 8px 16px;
+  font-family: var(--fonte-mono);
+  font-size: 0.78rem;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  pointer-events: none;
+}
+
+.video-box:hover .video-play-btn {
+  background-color: var(--vermelho);
+  border-color: var(--vermelho);
+  color: #ffffff;
+}
+
+.video-box iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+/* Rodapé */
+.rodape {
+  border-top: 1px solid var(--linha);
+  padding: 22px 0;
+  text-align: center;
+  font-size: 0.76rem;
+  color: var(--texto-suave);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+@media (max-width: 660px) {
+  .grade-integrantes {
+    grid-template-columns: 1fr;
+    max-width: 380px;
+    margin: 0 auto;
+  }
+}
+
+@media (max-width: 600px) {
+  .grade-polaroid {
+    grid-template-columns: 1fr;
+    max-width: 340px;
+    margin: 0 auto;
+  }
+
+  .polaroid-destaque {
+    width: min(90vw, 48vh, 380px);
+    padding: 12px 12px 18px 12px;
+  }
+
+  .btn-area {
+    padding: 5px 10px;
+    font-size: 0.7rem;
+  }
+}
