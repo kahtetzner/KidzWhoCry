@@ -1,0 +1,2904 @@
+================================================================================
+DOCUMENTAÇÃO COMPLETA LINHA POR LINHA — SITE KIDZWHOCRY (VERSÃO v9)
+================================================================================
+
+Este arquivo explica cada linha de todos os arquivos de código do projeto:
+1. index.html       (Página Inicial com nuvens suaves granuladas, botões e cards)
+2. discografia.html (Página da Discografia com botões de área e Polaroids)
+3. album.html       (Página individual de cada lançamento)
+4. clipes.html      (Página de Clipes com player e cards dos integrantes)
+5. fotos.html       (Página de Fotos com a Foto 01 encaixada sem rebarbas)
+6. css/style.css    (Folha de estilos completa)
+7. js/script.js     (Lógica dinâmica de álbuns e player de clipes)
+
+================================================================================
+ARQUIVO: index.html (Total: 165 linhas)
+================================================================================
+Linha 001 | Código: <!DOCTYPE html>
+          Explicação: Declara ao navegador que o documento segue o padrão HTML5.
+Linha 002 | Código: <html lang="pt-BR">
+          Explicação: Abre a raiz do documento HTML e define o idioma principal como português do Brasil (pt-BR).
+Linha 003 | Código: <head>
+          Explicação: Abre a seção de metadados (configurações, título, fontes e CSS) que não aparecem diretamente na tela.
+Linha 004 | Código:   <meta charset="UTF-8">
+          Explicação: Define a codificação de caracteres UTF-8 para acentos e símbolos (como ↗ e —) funcionarem corretamente.
+Linha 005 | Código:   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+          Explicação: Ajusta a escala e largura da página para funcionar corretamente em celulares e telas menores.
+Linha 006 | Código:   <title>KidzWhocry</title>
+          Explicação: Define o título exibido na aba do navegador: 'KidzWhocry'.
+Linha 007 | Código:   <link rel="icon" type="image/png" href="img/kidzwhocry-logo.png">
+          Explicação: Define o ícone (favicon) exibido na aba do navegador usando a logo do coletivo.
+Linha 008 | Código:   <link rel="preconnect" href="https://fonts.googleapis.com">
+          Explicação: Inicia conexão antecipada com o servidor do Google Fonts para acelerar o carregamento da fonte.
+Linha 009 | Código:   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+          Explicação: Inicia conexão antecipada com o servidor de arquivos de fonte estática do Google (gstatic).
+Linha 010 | Código:   <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+          Explicação: Importa a fonte monoespaçada 'Space Mono' nos pesos 400 (normal) e 700 (negrito).
+Linha 011 | Código:   <link rel="stylesheet" href="css/style.css">
+          Explicação: Conecta este arquivo HTML à folha de estilos principal localizada em css/style.css.
+Linha 012 | Código: </head>
+          Explicação: Fecha a seção de metadados <head>.
+Linha 013 | Código: <body class="pagina-inicio">
+          Explicação: Abre o corpo visível da página inicial com a classe 'pagina-inicio', que ativa o background de nuvem suave com granulado.
+Linha 014 | Código:   <header class="topo topo-inicio">
+          Explicação: Abre o cabeçalho da página inicial com espaçamento ajustado para os botões no topo e o título abaixo.
+Linha 015 | Código:     <div class="container">
+          Explicação: Abre um contêiner centralizado com largura máxima de 740px e margem lateral de 20px.
+Linha 016 | Código:       <nav class="nav-simples" aria-label="Menu">
+          Explicação: Abre a barra de navegação principal contendo os botões de cada área do site.
+Linha 017 | Código:         <a href="index.html" class="btn-area ativo">Início</a>
+          Explicação: Cria o botão de navegação 'Início' que leva para 'index.html' (marcada como página ativa atual).
+Linha 018 | Código:         <a href="discografia.html" class="btn-area">Discografia</a>
+          Explicação: Cria o botão de navegação 'Discografia' que leva para 'discografia.html'.
+Linha 019 | Código:         <a href="clipes.html" class="btn-area">Clipes</a>
+          Explicação: Cria o botão de navegação 'Clipes' que leva para 'clipes.html'.
+Linha 020 | Código:         <a href="fotos.html" class="btn-area">Fotos</a>
+          Explicação: Cria o botão de navegação 'Fotos' que leva para 'fotos.html'.
+Linha 021 | Código:       </nav>
+          Explicação: Fecha a barra de navegação <nav>.
+Linha 022 | Código:       <div class="topo-titulo"><a href="index.html">KIDZWHOCRY</a></div>
+          Explicação: Exibe o título principal 'KIDZWHOCRY' em destaque e transforma o nome em link para a página inicial.
+Linha 023 | Código:     </div>
+          Explicação: Fecha o bloco <div> correspondente.
+Linha 024 | Código:   </header>
+          Explicação: Fecha o bloco do cabeçalho <header>.
+Linha 025 | Código: 
+          Explicação: Linha em branco para separação visual e organização da leitura do código.
+Linha 026 | Código:   <main class="container secao secao-inicio">
+          Explicação: Abre a área de conteúdo principal da página inicial dentro do contêiner central.
+Linha 027 | Código: 
+          Explicação: Linha em branco para separação visual e organização da leitura do código.
+Linha 028 | Código:     <!-- Primeira tela inteira dedicada ao lançamento -->
+          Explicação: Comentário explicativo no código (não aparece na tela): Primeira tela inteira dedicada ao lançamento.
+Linha 029 | Código:     <section class="hero-lancamento">
+          Explicação: Abre a seção de destaque da primeira tela da página inicial dedicada ao lançamento mais recente.
+Linha 030 | Código:       <div class="home-bloco-titulo">Mais recente</div>
+          Explicação: Exibe o subtítulo discreto de seção em caixa alta: 'Mais recente'.
+Linha 031 | Código:       <article class="polaroid polaroid-destaque">
+          Explicação: Abre o cartão em estilo Polaroid ampliada de destaque na página inicial.
+Linha 032 | Código:         <a href="album.html?album=apenas-sentimentos" class="polaroid-foto">
+          Explicação: Abre a moldura quadrada (1:1) da Polaroid funcionando como link clicável para 'album.html?album=apenas-sentimentos'.
+Linha 033 | Código:           <img src="img/apenas-sentimentos.png" alt="Apenas Sentimentos - ydades">
+          Explicação: Exibe a imagem 'img/apenas-sentimentos.png' com texto alternativo 'Apenas Sentimentos - ydades'.
+Linha 034 | Código:         </a>
+          Explicação: Fecha o elemento de link <a>.
+Linha 035 | Código:         <div class="polaroid-legenda">
+          Explicação: Abre a área inferior da Polaroid destinada ao título, artista e ações.
+Linha 036 | Código:           <span class="polaroid-titulo">Apenas Sentimentos</span>
+          Explicação: Exibe o título em negrito na legenda da Polaroid: 'Apenas Sentimentos'.
+Linha 037 | Código:           <span class="polaroid-sub">ydades</span>
+          Explicação: Exibe o subtítulo/artista na legenda da Polaroid: 'ydades'.
+Linha 038 | Código:           <div class="polaroid-acoes">
+          Explicação: Abre a linha de links de ação na base da Polaroid ('Abrir' e 'Spotify ↗').
+Linha 039 | Código:             <a href="album.html?album=apenas-sentimentos">Abrir</a>
+          Explicação: Link interno que abre a página detalhada do álbum usando o parâmetro 'album.html?album=apenas-sentimentos'.
+Linha 040 | Código:             <a href="https://open.spotify.com/intl-pt/album/5ev6xQE2DGVkDH5oyWCPQg?si=4DSxnz-URY-OlCftJ5z8KA" target="_blank" rel="noopener noreferrer">Spotify ↗</a>
+          Explicação: Link externo que abre o álbum diretamente no Spotify em uma nova aba de forma segura.
+Linha 041 | Código:           </div>
+          Explicação: Fecha o bloco <div> correspondente.
+Linha 042 | Código:         </div>
+          Explicação: Fecha o bloco <div> correspondente.
+Linha 043 | Código:       </article>
+          Explicação: Fecha o cartão <article>.
+Linha 044 | Código:     </section>
+          Explicação: Fecha o bloco de seção <section>.
+Linha 045 | Código: 
+          Explicação: Linha em branco para separação visual e organização da leitura do código.
+Linha 046 | Código:     <!-- Links das redes visíveis ao rolar para baixo -->
+          Explicação: Comentário explicativo no código (não aparece na tela): Links das redes visíveis ao rolar para baixo.
+Linha 047 | Código:     <section class="home-redes" aria-label="Redes dos integrantes">
+          Explicação: Abre a seção inferior da página inicial onde ficam os cards dos integrantes.
+Linha 048 | Código:       <div class="home-bloco-titulo">Integrantes</div>
+          Explicação: Exibe o subtítulo discreto de seção em caixa alta: 'Integrantes'.
+Linha 049 | Código:       <div class="grade-integrantes">
+          Explicação: Abre a grade de 3 colunas que organiza os cards individuais de cada integrante.
+Linha 050 | Código:         <article class="card-integrante">
+          Explicação: Abre o card estruturado de um integrante com cabeçalho, identificação e botões de plataforma.
+Linha 051 | Código:           <div>
+          Explicação: Abre um agrupamento interno <div> para manter cabeçalho e nome unidos no topo do card.
+Linha 052 | Código:             <div class="card-integrante-topo">
+          Explicação: Abre a barra superior de arquivo do card do integrante.
+Linha 053 | Código:               <span>01 // KWC</span>
+          Explicação: Exibe a etiqueta de índice de arquivo do integrante: '01 // KWC'.
+Linha 054 | Código:               <span class="card-integrante-ponto" aria-hidden="true"></span>
+          Explicação: Exibe o pequeno marcador visual quadrado em vermelho característico do site.
+Linha 055 | Código:             </div>
+          Explicação: Fecha o bloco <div> correspondente.
+Linha 056 | Código:             <div class="card-integrante-identidade">
+          Explicação: Abre o bloco de nome artístico e arroba (@) do integrante.
+Linha 057 | Código:               <span class="card-integrante-nome">ydades</span>
+          Explicação: Exibe o nome artístico do integrante em destaque: 'ydades'.
+Linha 058 | Código:               <span class="card-integrante-arroba">@ydades</span>
+          Explicação: Exibe o identificador (@) do integrante: '@ydades'.
+Linha 059 | Código:             </div>
+          Explicação: Fecha o bloco <div> correspondente.
+Linha 060 | Código:           </div>
+          Explicação: Fecha o bloco <div> correspondente.
+Linha 061 | Código:           <div class="card-integrante-acoes">
+          Explicação: Abre o contêiner dos botões estruturados de YouTube e Spotify do integrante.
+Linha 062 | Código:             <a href="https://youtube.com/@ydades?si=I-632-VYRHBic9f3" target="_blank" rel="noopener noreferrer" class="btn-plataforma yt">
+          Explicação: Abre o botão estruturado do canal oficial no YouTube (https://youtube.com/@ydades?si=I-632-VYRHBic9f3) em nova aba.
+Linha 063 | Código:               <span class="btn-plataforma-esq">
+          Explicação: Agrupa o ícone vetorial (SVG) e os textos à esquerda dentro do botão da plataforma.
+Linha 064 | Código:                 <svg class="btn-plataforma-icone" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31.4 31.4 0 0 0 0 12a31.4 31.4 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1A31.4 31.4 0 0 0 24 12a31.4 31.4 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg>
+          Explicação: Renderiza o ícone vetorial (SVG) do YouTube dentro do botão.
+Linha 065 | Código:                 <span class="btn-plataforma-info">
+          Explicação: Agrupa o nome da plataforma e o subtítulo descritivo em coluna.
+Linha 066 | Código:                   <span class="btn-plataforma-nome">YouTube</span>
+          Explicação: Exibe o nome da plataforma em caixa alta: 'YouTube'.
+Linha 067 | Código:                   <span class="btn-plataforma-sub">Canal oficial</span>
+          Explicação: Exibe a descrição curta abaixo do nome da plataforma: 'Canal oficial'.
+Linha 068 | Código:                 </span>
+          Explicação: Fecha o elemento inline <span>.
+Linha 069 | Código:               </span>
+          Explicação: Fecha o elemento inline <span>.
+Linha 070 | Código:               <span class="btn-plataforma-seta">↗</span>
+          Explicação: Exibe a seta diagonal indicando que o link abre externamente.
+Linha 071 | Código:             </a>
+          Explicação: Fecha o elemento de link <a>.
+Linha 072 | Código:             <a href="https://open.spotify.com/intl-pt/artist/15rkq0vRiVPdabRTmDzaWC?si=bbpd2zK7SziAHfOvx-FnwQ" target="_blank" rel="noopener noreferrer" class="btn-plataforma sp">
+          Explicação: Abre o botão estruturado do perfil oficial no Spotify (https://open.spotify.com/intl-pt/artist/15rkq0vRiVPdabRTmDzaWC?si=bbpd2zK7SziAHfOvx-FnwQ) em nova aba.
+Linha 073 | Código:               <span class="btn-plataforma-esq">
+          Explicação: Agrupa o ícone vetorial (SVG) e os textos à esquerda dentro do botão da plataforma.
+Linha 074 | Código:                 <svg class="btn-plataforma-icone" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0a12 12 0 1 0 0 24 12 12 0 0 0 0-24zm5.5 17.3a.75.75 0 0 1-1.03.25c-2.82-1.72-6.37-2.11-10.55-1.15a.75.75 0 1 1-.33-1.46c4.57-1.04 8.49-.59 11.66 1.34.35.21.46.67.25 1.02zm1.47-3.27a.94.94 0 0 1-1.29.31c-3.23-1.98-8.15-2.56-11.97-1.4a.94.94 0 1 1-.55-1.8c4.36-1.32 9.78-.68 13.5 1.6.44.27.58.85.31 1.29zm.13-3.4C15.22 8.33 8.82 8.12 5.12 9.24a1.12 1.12 0 1 1-.65-2.15c4.25-1.29 11.32-1.04 15.79 1.61a1.12 1.12 0 0 1-1.16 1.93z"/></svg>
+          Explicação: Renderiza o ícone vetorial (SVG) do Spotify dentro do botão.
+Linha 075 | Código:                 <span class="btn-plataforma-info">
+          Explicação: Agrupa o nome da plataforma e o subtítulo descritivo em coluna.
+Linha 076 | Código:                   <span class="btn-plataforma-nome">Spotify</span>
+          Explicação: Exibe o nome da plataforma em caixa alta: 'Spotify'.
+Linha 077 | Código:                   <span class="btn-plataforma-sub">Perfil de artista</span>
+          Explicação: Exibe a descrição curta abaixo do nome da plataforma: 'Perfil de artista'.
+Linha 078 | Código:                 </span>
+          Explicação: Fecha o elemento inline <span>.
+Linha 079 | Código:               </span>
+          Explicação: Fecha o elemento inline <span>.
+Linha 080 | Código:               <span class="btn-plataforma-seta">↗</span>
+          Explicação: Exibe a seta diagonal indicando que o link abre externamente.
+Linha 081 | Código:             </a>
+          Explicação: Fecha o elemento de link <a>.
+Linha 082 | Código:           </div>
+          Explicação: Fecha o bloco <div> correspondente.
+Linha 083 | Código:         </article>
+          Explicação: Fecha o cartão <article>.
+Linha 084 | Código: 
+          Explicação: Linha em branco para separação visual e organização da leitura do código.
+Linha 085 | Código:         <article class="card-integrante">
+          Explicação: Abre o card estruturado de um integrante com cabeçalho, identificação e botões de plataforma.
+Linha 086 | Código:           <div>
+          Explicação: Abre um agrupamento interno <div> para manter cabeçalho e nome unidos no topo do card.
+Linha 087 | Código:             <div class="card-integrante-topo">
+          Explicação: Abre a barra superior de arquivo do card do integrante.
+Linha 088 | Código:               <span>02 // KWC</span>
+          Explicação: Exibe a etiqueta de índice de arquivo do integrante: '02 // KWC'.
+Linha 089 | Código:               <span class="card-integrante-ponto" aria-hidden="true"></span>
+          Explicação: Exibe o pequeno marcador visual quadrado em vermelho característico do site.
+Linha 090 | Código:             </div>
+          Explicação: Fecha o bloco <div> correspondente.
+Linha 091 | Código:             <div class="card-integrante-identidade">
+          Explicação: Abre o bloco de nome artístico e arroba (@) do integrante.
+Linha 092 | Código:               <span class="card-integrante-nome">BERNACHI</span>
+          Explicação: Exibe o nome artístico do integrante em destaque: 'BERNACHI'.
+Linha 093 | Código:               <span class="card-integrante-arroba">@bernachii</span>
+          Explicação: Exibe o identificador (@) do integrante: '@bernachii'.
+Linha 094 | Código:             </div>
+          Explicação: Fecha o bloco <div> correspondente.
+Linha 095 | Código:           </div>
+          Explicação: Fecha o bloco <div> correspondente.
+Linha 096 | Código:           <div class="card-integrante-acoes">
+          Explicação: Abre o contêiner dos botões estruturados de YouTube e Spotify do integrante.
+Linha 097 | Código:             <a href="https://youtube.com/@bernachii?si=62LSRYu8w4L4Tr4J" target="_blank" rel="noopener noreferrer" class="btn-plataforma yt">
+          Explicação: Abre o botão estruturado do canal oficial no YouTube (https://youtube.com/@bernachii?si=62LSRYu8w4L4Tr4J) em nova aba.
+Linha 098 | Código:               <span class="btn-plataforma-esq">
+          Explicação: Agrupa o ícone vetorial (SVG) e os textos à esquerda dentro do botão da plataforma.
+Linha 099 | Código:                 <svg class="btn-plataforma-icone" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31.4 31.4 0 0 0 0 12a31.4 31.4 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1A31.4 31.4 0 0 0 24 12a31.4 31.4 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg>
+          Explicação: Renderiza o ícone vetorial (SVG) do YouTube dentro do botão.
+Linha 100 | Código:                 <span class="btn-plataforma-info">
+          Explicação: Agrupa o nome da plataforma e o subtítulo descritivo em coluna.
+Linha 101 | Código:                   <span class="btn-plataforma-nome">YouTube</span>
+          Explicação: Exibe o nome da plataforma em caixa alta: 'YouTube'.
+Linha 102 | Código:                   <span class="btn-plataforma-sub">Canal oficial</span>
+          Explicação: Exibe a descrição curta abaixo do nome da plataforma: 'Canal oficial'.
+Linha 103 | Código:                 </span>
+          Explicação: Fecha o elemento inline <span>.
+Linha 104 | Código:               </span>
+          Explicação: Fecha o elemento inline <span>.
+Linha 105 | Código:               <span class="btn-plataforma-seta">↗</span>
+          Explicação: Exibe a seta diagonal indicando que o link abre externamente.
+Linha 106 | Código:             </a>
+          Explicação: Fecha o elemento de link <a>.
+Linha 107 | Código:             <a href="https://open.spotify.com/intl-pt/artist/3rj2D2WqWjVqC5jO2tAVUp?si=RdwxXyuqTR6toQpie2M3OQ" target="_blank" rel="noopener noreferrer" class="btn-plataforma sp">
+          Explicação: Abre o botão estruturado do perfil oficial no Spotify (https://open.spotify.com/intl-pt/artist/3rj2D2WqWjVqC5jO2tAVUp?si=RdwxXyuqTR6toQpie2M3OQ) em nova aba.
+Linha 108 | Código:               <span class="btn-plataforma-esq">
+          Explicação: Agrupa o ícone vetorial (SVG) e os textos à esquerda dentro do botão da plataforma.
+Linha 109 | Código:                 <svg class="btn-plataforma-icone" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0a12 12 0 1 0 0 24 12 12 0 0 0 0-24zm5.5 17.3a.75.75 0 0 1-1.03.25c-2.82-1.72-6.37-2.11-10.55-1.15a.75.75 0 1 1-.33-1.46c4.57-1.04 8.49-.59 11.66 1.34.35.21.46.67.25 1.02zm1.47-3.27a.94.94 0 0 1-1.29.31c-3.23-1.98-8.15-2.56-11.97-1.4a.94.94 0 1 1-.55-1.8c4.36-1.32 9.78-.68 13.5 1.6.44.27.58.85.31 1.29zm.13-3.4C15.22 8.33 8.82 8.12 5.12 9.24a1.12 1.12 0 1 1-.65-2.15c4.25-1.29 11.32-1.04 15.79 1.61a1.12 1.12 0 0 1-1.16 1.93z"/></svg>
+          Explicação: Renderiza o ícone vetorial (SVG) do Spotify dentro do botão.
+Linha 110 | Código:                 <span class="btn-plataforma-info">
+          Explicação: Agrupa o nome da plataforma e o subtítulo descritivo em coluna.
+Linha 111 | Código:                   <span class="btn-plataforma-nome">Spotify</span>
+          Explicação: Exibe o nome da plataforma em caixa alta: 'Spotify'.
+Linha 112 | Código:                   <span class="btn-plataforma-sub">Perfil de artista</span>
+          Explicação: Exibe a descrição curta abaixo do nome da plataforma: 'Perfil de artista'.
+Linha 113 | Código:                 </span>
+          Explicação: Fecha o elemento inline <span>.
+Linha 114 | Código:               </span>
+          Explicação: Fecha o elemento inline <span>.
+Linha 115 | Código:               <span class="btn-plataforma-seta">↗</span>
+          Explicação: Exibe a seta diagonal indicando que o link abre externamente.
+Linha 116 | Código:             </a>
+          Explicação: Fecha o elemento de link <a>.
+Linha 117 | Código:           </div>
+          Explicação: Fecha o bloco <div> correspondente.
+Linha 118 | Código:         </article>
+          Explicação: Fecha o cartão <article>.
+Linha 119 | Código: 
+          Explicação: Linha em branco para separação visual e organização da leitura do código.
+Linha 120 | Código:         <article class="card-integrante">
+          Explicação: Abre o card estruturado de um integrante com cabeçalho, identificação e botões de plataforma.
+Linha 121 | Código:           <div>
+          Explicação: Abre um agrupamento interno <div> para manter cabeçalho e nome unidos no topo do card.
+Linha 122 | Código:             <div class="card-integrante-topo">
+          Explicação: Abre a barra superior de arquivo do card do integrante.
+Linha 123 | Código:               <span>03 // KWC</span>
+          Explicação: Exibe a etiqueta de índice de arquivo do integrante: '03 // KWC'.
+Linha 124 | Código:               <span class="card-integrante-ponto" aria-hidden="true"></span>
+          Explicação: Exibe o pequeno marcador visual quadrado em vermelho característico do site.
+Linha 125 | Código:             </div>
+          Explicação: Fecha o bloco <div> correspondente.
+Linha 126 | Código:             <div class="card-integrante-identidade">
+          Explicação: Abre o bloco de nome artístico e arroba (@) do integrante.
+Linha 127 | Código:               <span class="card-integrante-nome">vini d yo</span>
+          Explicação: Exibe o nome artístico do integrante em destaque: 'vini d yo'.
+Linha 128 | Código:               <span class="card-integrante-arroba">@vinidyo</span>
+          Explicação: Exibe o identificador (@) do integrante: '@vinidyo'.
+Linha 129 | Código:             </div>
+          Explicação: Fecha o bloco <div> correspondente.
+Linha 130 | Código:           </div>
+          Explicação: Fecha o bloco <div> correspondente.
+Linha 131 | Código:           <div class="card-integrante-acoes">
+          Explicação: Abre o contêiner dos botões estruturados de YouTube e Spotify do integrante.
+Linha 132 | Código:             <a href="https://youtube.com/@vinidyo?si=XSL-nsKA2EfxUhC5" target="_blank" rel="noopener noreferrer" class="btn-plataforma yt">
+          Explicação: Abre o botão estruturado do canal oficial no YouTube (https://youtube.com/@vinidyo?si=XSL-nsKA2EfxUhC5) em nova aba.
+Linha 133 | Código:               <span class="btn-plataforma-esq">
+          Explicação: Agrupa o ícone vetorial (SVG) e os textos à esquerda dentro do botão da plataforma.
+Linha 134 | Código:                 <svg class="btn-plataforma-icone" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31.4 31.4 0 0 0 0 12a31.4 31.4 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1A31.4 31.4 0 0 0 24 12a31.4 31.4 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg>
+          Explicação: Renderiza o ícone vetorial (SVG) do YouTube dentro do botão.
+Linha 135 | Código:                 <span class="btn-plataforma-info">
+          Explicação: Agrupa o nome da plataforma e o subtítulo descritivo em coluna.
+Linha 136 | Código:                   <span class="btn-plataforma-nome">YouTube</span>
+          Explicação: Exibe o nome da plataforma em caixa alta: 'YouTube'.
+Linha 137 | Código:                   <span class="btn-plataforma-sub">Canal oficial</span>
+          Explicação: Exibe a descrição curta abaixo do nome da plataforma: 'Canal oficial'.
+Linha 138 | Código:                 </span>
+          Explicação: Fecha o elemento inline <span>.
+Linha 139 | Código:               </span>
+          Explicação: Fecha o elemento inline <span>.
+Linha 140 | Código:               <span class="btn-plataforma-seta">↗</span>
+          Explicação: Exibe a seta diagonal indicando que o link abre externamente.
+Linha 141 | Código:             </a>
+          Explicação: Fecha o elemento de link <a>.
+Linha 142 | Código:             <a href="https://open.spotify.com/intl-pt/artist/5bFeitouSJloVcZe7eHbgd?si=4bkpC09TTzetz8mjnxqD2A" target="_blank" rel="noopener noreferrer" class="btn-plataforma sp">
+          Explicação: Abre o botão estruturado do perfil oficial no Spotify (https://open.spotify.com/intl-pt/artist/5bFeitouSJloVcZe7eHbgd?si=4bkpC09TTzetz8mjnxqD2A) em nova aba.
+Linha 143 | Código:               <span class="btn-plataforma-esq">
+          Explicação: Agrupa o ícone vetorial (SVG) e os textos à esquerda dentro do botão da plataforma.
+Linha 144 | Código:                 <svg class="btn-plataforma-icone" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0a12 12 0 1 0 0 24 12 12 0 0 0 0-24zm5.5 17.3a.75.75 0 0 1-1.03.25c-2.82-1.72-6.37-2.11-10.55-1.15a.75.75 0 1 1-.33-1.46c4.57-1.04 8.49-.59 11.66 1.34.35.21.46.67.25 1.02zm1.47-3.27a.94.94 0 0 1-1.29.31c-3.23-1.98-8.15-2.56-11.97-1.4a.94.94 0 1 1-.55-1.8c4.36-1.32 9.78-.68 13.5 1.6.44.27.58.85.31 1.29zm.13-3.4C15.22 8.33 8.82 8.12 5.12 9.24a1.12 1.12 0 1 1-.65-2.15c4.25-1.29 11.32-1.04 15.79 1.61a1.12 1.12 0 0 1-1.16 1.93z"/></svg>
+          Explicação: Renderiza o ícone vetorial (SVG) do Spotify dentro do botão.
+Linha 145 | Código:                 <span class="btn-plataforma-info">
+          Explicação: Agrupa o nome da plataforma e o subtítulo descritivo em coluna.
+Linha 146 | Código:                   <span class="btn-plataforma-nome">Spotify</span>
+          Explicação: Exibe o nome da plataforma em caixa alta: 'Spotify'.
+Linha 147 | Código:                   <span class="btn-plataforma-sub">Perfil de artista</span>
+          Explicação: Exibe a descrição curta abaixo do nome da plataforma: 'Perfil de artista'.
+Linha 148 | Código:                 </span>
+          Explicação: Fecha o elemento inline <span>.
+Linha 149 | Código:               </span>
+          Explicação: Fecha o elemento inline <span>.
+Linha 150 | Código:               <span class="btn-plataforma-seta">↗</span>
+          Explicação: Exibe a seta diagonal indicando que o link abre externamente.
+Linha 151 | Código:             </a>
+          Explicação: Fecha o elemento de link <a>.
+Linha 152 | Código:           </div>
+          Explicação: Fecha o bloco <div> correspondente.
+Linha 153 | Código:         </article>
+          Explicação: Fecha o cartão <article>.
+Linha 154 | Código:       </div>
+          Explicação: Fecha o bloco <div> correspondente.
+Linha 155 | Código:     </section>
+          Explicação: Fecha o bloco de seção <section>.
+Linha 156 | Código: 
+          Explicação: Linha em branco para separação visual e organização da leitura do código.
+Linha 157 | Código:   </main>
+          Explicação: Fecha a área de conteúdo principal <main>.
+Linha 158 | Código: 
+          Explicação: Linha em branco para separação visual e organização da leitura do código.
+Linha 159 | Código:   <footer class="rodape">
+          Explicação: Abre o rodapé discreto na base da página.
+Linha 160 | Código:     <div class="container">KidzWhocry</div>
+          Explicação: Exibe a assinatura 'KidzWhocry' centralizada no rodapé.
+Linha 161 | Código:   </footer>
+          Explicação: Fecha o rodapé <footer>.
+Linha 162 | Código: 
+          Explicação: Linha em branco para separação visual e organização da leitura do código.
+Linha 163 | Código:   <script src="js/script.js"></script>
+          Explicação: Carrega e executa o arquivo JavaScript principal (js/script.js) ao final do carregamento da página.
+Linha 164 | Código: </body>
+          Explicação: Fecha o corpo visível <body> da página.
+Linha 165 | Código: </html>
+          Explicação: Encerra o documento HTML.
+
+================================================================================
+ARQUIVO: discografia.html (Total: 100 linhas)
+================================================================================
+Linha 001 | Código: <!DOCTYPE html>
+          Explicação: Declara ao navegador que o documento segue o padrão HTML5.
+Linha 002 | Código: <html lang="pt-BR">
+          Explicação: Abre a raiz do documento HTML e define o idioma principal como português do Brasil (pt-BR).
+Linha 003 | Código: <head>
+          Explicação: Abre a seção de metadados (configurações, título, fontes e CSS) que não aparecem diretamente na tela.
+Linha 004 | Código:   <meta charset="UTF-8">
+          Explicação: Define a codificação de caracteres UTF-8 para acentos e símbolos (como ↗ e —) funcionarem corretamente.
+Linha 005 | Código:   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+          Explicação: Ajusta a escala e largura da página para funcionar corretamente em celulares e telas menores.
+Linha 006 | Código:   <title>Discografia — KidzWhocry</title>
+          Explicação: Define o título exibido na aba do navegador: 'Discografia — KidzWhocry'.
+Linha 007 | Código:   <link rel="icon" type="image/png" href="img/kidzwhocry-logo.png">
+          Explicação: Define o ícone (favicon) exibido na aba do navegador usando a logo do coletivo.
+Linha 008 | Código:   <link rel="preconnect" href="https://fonts.googleapis.com">
+          Explicação: Inicia conexão antecipada com o servidor do Google Fonts para acelerar o carregamento da fonte.
+Linha 009 | Código:   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+          Explicação: Inicia conexão antecipada com o servidor de arquivos de fonte estática do Google (gstatic).
+Linha 010 | Código:   <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+          Explicação: Importa a fonte monoespaçada 'Space Mono' nos pesos 400 (normal) e 700 (negrito).
+Linha 011 | Código:   <link rel="stylesheet" href="css/style.css">
+          Explicação: Conecta este arquivo HTML à folha de estilos principal localizada em css/style.css.
+Linha 012 | Código: </head>
+          Explicação: Fecha a seção de metadados <head>.
+Linha 013 | Código: <body>
+          Explicação: Abre o corpo visível da página com o fundo preto padrão (#060607) do site.
+Linha 014 | Código:   <header class="topo">
+          Explicação: Abre o cabeçalho padrão das páginas internas com borda inferior sutil.
+Linha 015 | Código:     <div class="container">
+          Explicação: Abre um contêiner centralizado com largura máxima de 740px e margem lateral de 20px.
+Linha 016 | Código:       <div class="topo-titulo"><a href="index.html">KIDZWHOCRY</a></div>
+          Explicação: Exibe o título principal 'KIDZWHOCRY' em destaque e transforma o nome em link para a página inicial.
+Linha 017 | Código:       <nav class="nav-simples" aria-label="Menu">
+          Explicação: Abre a barra de navegação principal contendo os botões de cada área do site.
+Linha 018 | Código:         <a href="index.html" class="btn-area">Início</a>
+          Explicação: Cria o botão de navegação 'Início' que leva para 'index.html'.
+Linha 019 | Código:         <a href="discografia.html" class="btn-area ativo">Discografia</a>
+          Explicação: Cria o botão de navegação 'Discografia' que leva para 'discografia.html' (marcada como página ativa atual).
+Linha 020 | Código:         <a href="clipes.html" class="btn-area">Clipes</a>
+          Explicação: Cria o botão de navegação 'Clipes' que leva para 'clipes.html'.
+Linha 021 | Código:         <a href="fotos.html" class="btn-area">Fotos</a>
+          Explicação: Cria o botão de navegação 'Fotos' que leva para 'fotos.html'.
+Linha 022 | Código:       </nav>
+          Explicação: Fecha a barra de navegação <nav>.
+Linha 023 | Código:     </div>
+          Explicação: Fecha o bloco <div> correspondente.
+Linha 024 | Código:   </header>
+          Explicação: Fecha o bloco do cabeçalho <header>.
+Linha 025 | Código: 
+          Explicação: Linha em branco para separação visual e organização da leitura do código.
+Linha 026 | Código:   <main class="container secao">
+          Explicação: Abre a área de conteúdo principal da página dentro do contêiner central com espaçamento vertical.
+Linha 027 | Código:     <div class="cabecalho-pagina">
+          Explicação: Abre o cabeçalho interno da página com título e subtítulo centralizados.
+Linha 028 | Código:       <h1>Discografia</h1>
+          Explicação: Exibe o título principal da seção: 'Discografia'.
+Linha 029 | Código:       <p>Do mais recente para o mais antigo</p>
+          Explicação: Exibe o texto auxiliar/subtítulo da seção: 'Do mais recente para o mais antigo'.
+Linha 030 | Código:     </div>
+          Explicação: Fecha o bloco <div> correspondente.
+Linha 031 | Código: 
+          Explicação: Linha em branco para separação visual e organização da leitura do código.
+Linha 032 | Código:     <!-- Para adicionar um lançamento, copie um <article class="polaroid"> e cole no topo -->
+          Explicação: Comentário explicativo no código (não aparece na tela): Para adicionar um lançamento, copie um <article class="polaroid"> e cole no topo.
+Linha 033 | Código:     <section class="grade-polaroid">
+          Explicação: Abre a grade de 2 colunas que exibe os cartões Polaroid lado a lado.
+Linha 034 | Código: 
+          Explicação: Linha em branco para separação visual e organização da leitura do código.
+Linha 035 | Código:       <article class="polaroid">
+          Explicação: Abre um cartão em estilo Polaroid com papel bege claro e leve rotação.
+Linha 036 | Código:         <a href="album.html?album=apenas-sentimentos" class="polaroid-foto">
+          Explicação: Abre a moldura quadrada (1:1) da Polaroid funcionando como link clicável para 'album.html?album=apenas-sentimentos'.
+Linha 037 | Código:           <img src="img/apenas-sentimentos.png" alt="Apenas Sentimentos - ydades">
+          Explicação: Exibe a imagem 'img/apenas-sentimentos.png' com texto alternativo 'Apenas Sentimentos - ydades'.
+Linha 038 | Código:         </a>
+          Explicação: Fecha o elemento de link <a>.
+Linha 039 | Código:         <div class="polaroid-legenda">
+          Explicação: Abre a área inferior da Polaroid destinada ao título, artista e ações.
+Linha 040 | Código:           <span class="polaroid-titulo">Apenas Sentimentos</span>
+          Explicação: Exibe o título em negrito na legenda da Polaroid: 'Apenas Sentimentos'.
+Linha 041 | Código:           <span class="polaroid-sub">ydades</span>
+          Explicação: Exibe o subtítulo/artista na legenda da Polaroid: 'ydades'.
+Linha 042 | Código:           <div class="polaroid-acoes">
+          Explicação: Abre a linha de links de ação na base da Polaroid ('Abrir' e 'Spotify ↗').
+Linha 043 | Código:             <a href="album.html?album=apenas-sentimentos">Abrir</a>
+          Explicação: Link interno que abre a página detalhada do álbum usando o parâmetro 'album.html?album=apenas-sentimentos'.
+Linha 044 | Código:             <a href="https://open.spotify.com/intl-pt/album/5ev6xQE2DGVkDH5oyWCPQg?si=4DSxnz-URY-OlCftJ5z8KA" target="_blank" rel="noopener noreferrer">Spotify ↗</a>
+          Explicação: Link externo que abre o álbum diretamente no Spotify em uma nova aba de forma segura.
+Linha 045 | Código:           </div>
+          Explicação: Fecha o bloco <div> correspondente.
+Linha 046 | Código:         </div>
+          Explicação: Fecha o bloco <div> correspondente.
+Linha 047 | Código:       </article>
+          Explicação: Fecha o cartão <article>.
+Linha 048 | Código: 
+          Explicação: Linha em branco para separação visual e organização da leitura do código.
+Linha 049 | Código:       <article class="polaroid">
+          Explicação: Abre um cartão em estilo Polaroid com papel bege claro e leve rotação.
+Linha 050 | Código:         <a href="album.html?album=eu-sonhei-com-um-anjo" class="polaroid-foto">
+          Explicação: Abre a moldura quadrada (1:1) da Polaroid funcionando como link clicável para 'album.html?album=eu-sonhei-com-um-anjo'.
+Linha 051 | Código:           <img src="img/eu-sonhei-com-um-anjo.png" alt="Eu Sonhei Com Um Anjo. - vini d yo">
+          Explicação: Exibe a imagem 'img/eu-sonhei-com-um-anjo.png' com texto alternativo 'Eu Sonhei Com Um Anjo. - vini d yo'.
+Linha 052 | Código:         </a>
+          Explicação: Fecha o elemento de link <a>.
+Linha 053 | Código:         <div class="polaroid-legenda">
+          Explicação: Abre a área inferior da Polaroid destinada ao título, artista e ações.
+Linha 054 | Código:           <span class="polaroid-titulo">Eu Sonhei Com Um Anjo.</span>
+          Explicação: Exibe o título em negrito na legenda da Polaroid: 'Eu Sonhei Com Um Anjo.'.
+Linha 055 | Código:           <span class="polaroid-sub">vini d yo</span>
+          Explicação: Exibe o subtítulo/artista na legenda da Polaroid: 'vini d yo'.
+Linha 056 | Código:           <div class="polaroid-acoes">
+          Explicação: Abre a linha de links de ação na base da Polaroid ('Abrir' e 'Spotify ↗').
+Linha 057 | Código:             <a href="album.html?album=eu-sonhei-com-um-anjo">Abrir</a>
+          Explicação: Link interno que abre a página detalhada do álbum usando o parâmetro 'album.html?album=eu-sonhei-com-um-anjo'.
+Linha 058 | Código:             <a href="https://open.spotify.com/intl-pt/album/6tA1RfHviNaJu8abXbwarP?si=4YR0civvQoWueE9cjsN9-A" target="_blank" rel="noopener noreferrer">Spotify ↗</a>
+          Explicação: Link externo que abre o álbum diretamente no Spotify em uma nova aba de forma segura.
+Linha 059 | Código:           </div>
+          Explicação: Fecha o bloco <div> correspondente.
+Linha 060 | Código:         </div>
+          Explicação: Fecha o bloco <div> correspondente.
+Linha 061 | Código:       </article>
+          Explicação: Fecha o cartão <article>.
+Linha 062 | Código: 
+          Explicação: Linha em branco para separação visual e organização da leitura do código.
+Linha 063 | Código:       <article class="polaroid">
+          Explicação: Abre um cartão em estilo Polaroid com papel bege claro e leve rotação.
+Linha 064 | Código:         <a href="album.html?album=necrosis" class="polaroid-foto">
+          Explicação: Abre a moldura quadrada (1:1) da Polaroid funcionando como link clicável para 'album.html?album=necrosis'.
+Linha 065 | Código:           <img src="img/necrosis.png" alt="necrosis - BERNACHI">
+          Explicação: Exibe a imagem 'img/necrosis.png' com texto alternativo 'necrosis - BERNACHI'.
+Linha 066 | Código:         </a>
+          Explicação: Fecha o elemento de link <a>.
+Linha 067 | Código:         <div class="polaroid-legenda">
+          Explicação: Abre a área inferior da Polaroid destinada ao título, artista e ações.
+Linha 068 | Código:           <span class="polaroid-titulo">necrosis</span>
+          Explicação: Exibe o título em negrito na legenda da Polaroid: 'necrosis'.
+Linha 069 | Código:           <span class="polaroid-sub">BERNACHI</span>
+          Explicação: Exibe o subtítulo/artista na legenda da Polaroid: 'BERNACHI'.
+Linha 070 | Código:           <div class="polaroid-acoes">
+          Explicação: Abre a linha de links de ação na base da Polaroid ('Abrir' e 'Spotify ↗').
+Linha 071 | Código:             <a href="album.html?album=necrosis">Abrir</a>
+          Explicação: Link interno que abre a página detalhada do álbum usando o parâmetro 'album.html?album=necrosis'.
+Linha 072 | Código:             <a href="https://open.spotify.com/intl-pt/album/3K7Eve5qu6shxQ83uTiWxP?si=u8RErkQETEKZQolOBJ4gMw" target="_blank" rel="noopener noreferrer">Spotify ↗</a>
+          Explicação: Link externo que abre o álbum diretamente no Spotify em uma nova aba de forma segura.
+Linha 073 | Código:           </div>
+          Explicação: Fecha o bloco <div> correspondente.
+Linha 074 | Código:         </div>
+          Explicação: Fecha o bloco <div> correspondente.
+Linha 075 | Código:       </article>
+          Explicação: Fecha o cartão <article>.
+Linha 076 | Código: 
+          Explicação: Linha em branco para separação visual e organização da leitura do código.
+Linha 077 | Código:       <article class="polaroid">
+          Explicação: Abre um cartão em estilo Polaroid com papel bege claro e leve rotação.
+Linha 078 | Código:         <a href="album.html?album=caixa-postal" class="polaroid-foto">
+          Explicação: Abre a moldura quadrada (1:1) da Polaroid funcionando como link clicável para 'album.html?album=caixa-postal'.
+Linha 079 | Código:           <img src="img/caixa-postal.png" alt="Caixa postal (vol.1) - ydades">
+          Explicação: Exibe a imagem 'img/caixa-postal.png' com texto alternativo 'Caixa postal (vol.1) - ydades'.
+Linha 080 | Código:         </a>
+          Explicação: Fecha o elemento de link <a>.
+Linha 081 | Código:         <div class="polaroid-legenda">
+          Explicação: Abre a área inferior da Polaroid destinada ao título, artista e ações.
+Linha 082 | Código:           <span class="polaroid-titulo">Caixa postal (vol.1)</span>
+          Explicação: Exibe o título em negrito na legenda da Polaroid: 'Caixa postal (vol.1)'.
+Linha 083 | Código:           <span class="polaroid-sub">ydades</span>
+          Explicação: Exibe o subtítulo/artista na legenda da Polaroid: 'ydades'.
+Linha 084 | Código:           <div class="polaroid-acoes">
+          Explicação: Abre a linha de links de ação na base da Polaroid ('Abrir' e 'Spotify ↗').
+Linha 085 | Código:             <a href="album.html?album=caixa-postal">Abrir</a>
+          Explicação: Link interno que abre a página detalhada do álbum usando o parâmetro 'album.html?album=caixa-postal'.
+Linha 086 | Código:             <a href="https://open.spotify.com/intl-pt/album/2223YkFbdZNrzodL3Lhv6O?si=QIYnDFVtR1KnR_8v_iw5Ng" target="_blank" rel="noopener noreferrer">Spotify ↗</a>
+          Explicação: Link externo que abre o álbum diretamente no Spotify em uma nova aba de forma segura.
+Linha 087 | Código:           </div>
+          Explicação: Fecha o bloco <div> correspondente.
+Linha 088 | Código:         </div>
+          Explicação: Fecha o bloco <div> correspondente.
+Linha 089 | Código:       </article>
+          Explicação: Fecha o cartão <article>.
+Linha 090 | Código: 
+          Explicação: Linha em branco para separação visual e organização da leitura do código.
+Linha 091 | Código:     </section>
+          Explicação: Fecha o bloco de seção <section>.
+Linha 092 | Código:   </main>
+          Explicação: Fecha a área de conteúdo principal <main>.
+Linha 093 | Código: 
+          Explicação: Linha em branco para separação visual e organização da leitura do código.
+Linha 094 | Código:   <footer class="rodape">
+          Explicação: Abre o rodapé discreto na base da página.
+Linha 095 | Código:     <div class="container">KidzWhocry</div>
+          Explicação: Exibe a assinatura 'KidzWhocry' centralizada no rodapé.
+Linha 096 | Código:   </footer>
+          Explicação: Fecha o rodapé <footer>.
+Linha 097 | Código: 
+          Explicação: Linha em branco para separação visual e organização da leitura do código.
+Linha 098 | Código:   <script src="js/script.js"></script>
+          Explicação: Carrega e executa o arquivo JavaScript principal (js/script.js) ao final do carregamento da página.
+Linha 099 | Código: </body>
+          Explicação: Fecha o corpo visível <body> da página.
+Linha 100 | Código: </html>
+          Explicação: Encerra o documento HTML.
+
+================================================================================
+ARQUIVO: album.html (Total: 40 linhas)
+================================================================================
+Linha 001 | Código: <!DOCTYPE html>
+          Explicação: Declara ao navegador que o documento segue o padrão HTML5.
+Linha 002 | Código: <html lang="pt-BR">
+          Explicação: Abre a raiz do documento HTML e define o idioma principal como português do Brasil (pt-BR).
+Linha 003 | Código: <head>
+          Explicação: Abre a seção de metadados (configurações, título, fontes e CSS) que não aparecem diretamente na tela.
+Linha 004 | Código:   <meta charset="UTF-8">
+          Explicação: Define a codificação de caracteres UTF-8 para acentos e símbolos (como ↗ e —) funcionarem corretamente.
+Linha 005 | Código:   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+          Explicação: Ajusta a escala e largura da página para funcionar corretamente em celulares e telas menores.
+Linha 006 | Código:   <title>Álbum — KidzWhocry</title>
+          Explicação: Define o título exibido na aba do navegador: 'Álbum — KidzWhocry'.
+Linha 007 | Código:   <link rel="icon" type="image/png" href="img/kidzwhocry-logo.png">
+          Explicação: Define o ícone (favicon) exibido na aba do navegador usando a logo do coletivo.
+Linha 008 | Código:   <link rel="preconnect" href="https://fonts.googleapis.com">
+          Explicação: Inicia conexão antecipada com o servidor do Google Fonts para acelerar o carregamento da fonte.
+Linha 009 | Código:   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+          Explicação: Inicia conexão antecipada com o servidor de arquivos de fonte estática do Google (gstatic).
+Linha 010 | Código:   <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+          Explicação: Importa a fonte monoespaçada 'Space Mono' nos pesos 400 (normal) e 700 (negrito).
+Linha 011 | Código:   <link rel="stylesheet" href="css/style.css">
+          Explicação: Conecta este arquivo HTML à folha de estilos principal localizada em css/style.css.
+Linha 012 | Código: </head>
+          Explicação: Fecha a seção de metadados <head>.
+Linha 013 | Código: <body>
+          Explicação: Abre o corpo visível da página com o fundo preto padrão (#060607) do site.
+Linha 014 | Código:   <header class="topo">
+          Explicação: Abre o cabeçalho padrão das páginas internas com borda inferior sutil.
+Linha 015 | Código:     <div class="container">
+          Explicação: Abre um contêiner centralizado com largura máxima de 740px e margem lateral de 20px.
+Linha 016 | Código:       <div class="topo-titulo"><a href="index.html">KIDZWHOCRY</a></div>
+          Explicação: Exibe o título principal 'KIDZWHOCRY' em destaque e transforma o nome em link para a página inicial.
+Linha 017 | Código:       <nav class="nav-simples" aria-label="Menu">
+          Explicação: Abre a barra de navegação principal contendo os botões de cada área do site.
+Linha 018 | Código:         <a href="index.html" class="btn-area">Início</a>
+          Explicação: Cria o botão de navegação 'Início' que leva para 'index.html'.
+Linha 019 | Código:         <a href="discografia.html" class="btn-area ativo">Discografia</a>
+          Explicação: Cria o botão de navegação 'Discografia' que leva para 'discografia.html' (marcada como página ativa atual).
+Linha 020 | Código:         <a href="clipes.html" class="btn-area">Clipes</a>
+          Explicação: Cria o botão de navegação 'Clipes' que leva para 'clipes.html'.
+Linha 021 | Código:         <a href="fotos.html" class="btn-area">Fotos</a>
+          Explicação: Cria o botão de navegação 'Fotos' que leva para 'fotos.html'.
+Linha 022 | Código:       </nav>
+          Explicação: Fecha a barra de navegação <nav>.
+Linha 023 | Código:     </div>
+          Explicação: Fecha o bloco <div> correspondente.
+Linha 024 | Código:   </header>
+          Explicação: Fecha o bloco do cabeçalho <header>.
+Linha 025 | Código: 
+          Explicação: Linha em branco para separação visual e organização da leitura do código.
+Linha 026 | Código:   <main class="container secao">
+          Explicação: Abre a área de conteúdo principal da página dentro do contêiner central com espaçamento vertical.
+Linha 027 | Código:     <div style="text-align: center; margin-bottom: 24px;">
+          Explicação: Centraliza o botão de voltar acima do conteúdo do álbum.
+Linha 028 | Código:       <a href="discografia.html" class="link-simples">← Voltar</a>
+          Explicação: Link estilizado para retornar à página de Discografia.
+Linha 029 | Código:     </div>
+          Explicação: Fecha o bloco <div> correspondente.
+Linha 030 | Código: 
+          Explicação: Linha em branco para separação visual e organização da leitura do código.
+Linha 031 | Código:     <section id="album-detalhe" aria-live="polite"></section>
+          Explicação: Área dinâmica vazia preenchida automaticamente pelo JavaScript (script.js) com os dados do álbum escolhido.
+Linha 032 | Código:   </main>
+          Explicação: Fecha a área de conteúdo principal <main>.
+Linha 033 | Código: 
+          Explicação: Linha em branco para separação visual e organização da leitura do código.
+Linha 034 | Código:   <footer class="rodape">
+          Explicação: Abre o rodapé discreto na base da página.
+Linha 035 | Código:     <div class="container">KidzWhocry</div>
+          Explicação: Exibe a assinatura 'KidzWhocry' centralizada no rodapé.
+Linha 036 | Código:   </footer>
+          Explicação: Fecha o rodapé <footer>.
+Linha 037 | Código: 
+          Explicação: Linha em branco para separação visual e organização da leitura do código.
+Linha 038 | Código:   <script src="js/script.js"></script>
+          Explicação: Carrega e executa o arquivo JavaScript principal (js/script.js) ao final do carregamento da página.
+Linha 039 | Código: </body>
+          Explicação: Fecha o corpo visível <body> da página.
+Linha 040 | Código: </html>
+          Explicação: Encerra o documento HTML.
+
+================================================================================
+ARQUIVO: clipes.html (Total: 196 linhas)
+================================================================================
+Linha 001 | Código: <!DOCTYPE html>
+          Explicação: Declara ao navegador que o documento segue o padrão HTML5.
+Linha 002 | Código: <html lang="pt-BR">
+          Explicação: Abre a raiz do documento HTML e define o idioma principal como português do Brasil (pt-BR).
+Linha 003 | Código: <head>
+          Explicação: Abre a seção de metadados (configurações, título, fontes e CSS) que não aparecem diretamente na tela.
+Linha 004 | Código:   <meta charset="UTF-8">
+          Explicação: Define a codificação de caracteres UTF-8 para acentos e símbolos (como ↗ e —) funcionarem corretamente.
+Linha 005 | Código:   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+          Explicação: Ajusta a escala e largura da página para funcionar corretamente em celulares e telas menores.
+Linha 006 | Código:   <title>Clipes — KidzWhocry</title>
+          Explicação: Define o título exibido na aba do navegador: 'Clipes — KidzWhocry'.
+Linha 007 | Código:   <link rel="icon" type="image/png" href="img/kidzwhocry-logo.png">
+          Explicação: Define o ícone (favicon) exibido na aba do navegador usando a logo do coletivo.
+Linha 008 | Código:   <link rel="preconnect" href="https://fonts.googleapis.com">
+          Explicação: Inicia conexão antecipada com o servidor do Google Fonts para acelerar o carregamento da fonte.
+Linha 009 | Código:   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+          Explicação: Inicia conexão antecipada com o servidor de arquivos de fonte estática do Google (gstatic).
+Linha 010 | Código:   <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+          Explicação: Importa a fonte monoespaçada 'Space Mono' nos pesos 400 (normal) e 700 (negrito).
+Linha 011 | Código:   <link rel="stylesheet" href="css/style.css">
+          Explicação: Conecta este arquivo HTML à folha de estilos principal localizada em css/style.css.
+Linha 012 | Código: </head>
+          Explicação: Fecha a seção de metadados <head>.
+Linha 013 | Código: <body>
+          Explicação: Abre o corpo visível da página com o fundo preto padrão (#060607) do site.
+Linha 014 | Código:   <header class="topo">
+          Explicação: Abre o cabeçalho padrão das páginas internas com borda inferior sutil.
+Linha 015 | Código:     <div class="container">
+          Explicação: Abre um contêiner centralizado com largura máxima de 740px e margem lateral de 20px.
+Linha 016 | Código:       <div class="topo-titulo"><a href="index.html">KIDZWHOCRY</a></div>
+          Explicação: Exibe o título principal 'KIDZWHOCRY' em destaque e transforma o nome em link para a página inicial.
+Linha 017 | Código:       <nav class="nav-simples" aria-label="Menu">
+          Explicação: Abre a barra de navegação principal contendo os botões de cada área do site.
+Linha 018 | Código:         <a href="index.html" class="btn-area">Início</a>
+          Explicação: Cria o botão de navegação 'Início' que leva para 'index.html'.
+Linha 019 | Código:         <a href="discografia.html" class="btn-area">Discografia</a>
+          Explicação: Cria o botão de navegação 'Discografia' que leva para 'discografia.html'.
+Linha 020 | Código:         <a href="clipes.html" class="btn-area ativo">Clipes</a>
+          Explicação: Cria o botão de navegação 'Clipes' que leva para 'clipes.html' (marcada como página ativa atual).
+Linha 021 | Código:         <a href="fotos.html" class="btn-area">Fotos</a>
+          Explicação: Cria o botão de navegação 'Fotos' que leva para 'fotos.html'.
+Linha 022 | Código:       </nav>
+          Explicação: Fecha a barra de navegação <nav>.
+Linha 023 | Código:     </div>
+          Explicação: Fecha o bloco <div> correspondente.
+Linha 024 | Código:   </header>
+          Explicação: Fecha o bloco do cabeçalho <header>.
+Linha 025 | Código: 
+          Explicação: Linha em branco para separação visual e organização da leitura do código.
+Linha 026 | Código:   <main class="container secao">
+          Explicação: Abre a área de conteúdo principal da página dentro do contêiner central com espaçamento vertical.
+Linha 027 | Código:     <div class="cabecalho-pagina">
+          Explicação: Abre o cabeçalho interno da página com título e subtítulo centralizados.
+Linha 028 | Código:       <h1>Clipes</h1>
+          Explicação: Exibe o título principal da seção: 'Clipes'.
+Linha 029 | Código:     </div>
+          Explicação: Fecha o bloco <div> correspondente.
+Linha 030 | Código: 
+          Explicação: Linha em branco para separação visual e organização da leitura do código.
+Linha 031 | Código:     <!-- Para adicionar outro clipe, copie um <article class="clipe-item"> e troque o ID do YouTube -->
+          Explicação: Comentário explicativo no código (não aparece na tela): Para adicionar outro clipe, copie um <article class="clipe-item"> e troque o ID do YouTube.
+Linha 032 | Código:     <section class="lista-clipes">
+          Explicação: Abre a lista vertical de videoclipes da página Clipes.
+Linha 033 | Código: 
+          Explicação: Linha em branco para separação visual e organização da leitura do código.
+Linha 034 | Código:       <article class="clipe-item">
+          Explicação: Abre o bloco individual de um videoclipe com título, link externo e player.
+Linha 035 | Código:         <div class="clipe-topo">
+          Explicação: Abre a barra superior do clipe alinhando o nome da música à esquerda e o link do YouTube à direita.
+Linha 036 | Código:           <h2>BERNACHI - necrosis</h2>
+          Explicação: Exibe o título do videoclipe: 'BERNACHI - necrosis'.
+Linha 037 | Código:           <a href="https://youtu.be/FoVbjYH9ekQ" target="_blank" rel="noopener noreferrer" class="link-simples">YouTube ↗</a>
+          Explicação: Link direto para abrir o vídeo 'https://youtu.be/FoVbjYH9ekQ' no YouTube em nova aba.
+Linha 038 | Código:         </div>
+          Explicação: Fecha o bloco <div> correspondente.
+Linha 039 | Código:         <div class="video-box" data-youtube-id="FoVbjYH9ekQ" data-title="BERNACHI - necrosis">
+          Explicação: Abre o player interativo 16:9 que carrega o vídeo do YouTube (ID: FoVbjYH9ekQ) ao ser clicado.
+Linha 040 | Código:           <img
+          Explicação: Inicia a tag de imagem da miniatura (thumbnail) de pré-visualização do vídeo.
+Linha 041 | Código:             src="https://i.ytimg.com/vi/FoVbjYH9ekQ/hqdefault.jpg"
+          Explicação: Define a URL da capa (thumbnail) oficial de alta qualidade do vídeo no YouTube.
+Linha 042 | Código:             onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/FoVbjYH9ekQ/mqdefault.jpg';"
+          Explicação: Plano de segurança: se a miniatura principal falhar, carrega automaticamente a versão média (mqdefault.jpg).
+Linha 043 | Código:             alt="BERNACHI - necrosis"
+          Explicação: Define o texto alternativo descritivo da miniatura do vídeo.
+Linha 044 | Código:             class="video-thumb">
+          Explicação: Aplica a classe CSS 'video-thumb' para cobrir toda a caixa 16:9 e fecha a tag <img>.
+Linha 045 | Código:           <span class="video-play-btn">▶ Assistir</span>
+          Explicação: Exibe o botão central '▶ Assistir' sobre a miniatura antes de iniciar o vídeo.
+Linha 046 | Código:         </div>
+          Explicação: Fecha o bloco <div> correspondente.
+Linha 047 | Código:       </article>
+          Explicação: Fecha o cartão <article>.
+Linha 048 | Código: 
+          Explicação: Linha em branco para separação visual e organização da leitura do código.
+Linha 049 | Código:       <article class="clipe-item">
+          Explicação: Abre o bloco individual de um videoclipe com título, link externo e player.
+Linha 050 | Código:         <div class="clipe-topo">
+          Explicação: Abre a barra superior do clipe alinhando o nome da música à esquerda e o link do YouTube à direita.
+Linha 051 | Código:           <h2>ydades - Sai fora! (ou não)</h2>
+          Explicação: Exibe o título do videoclipe: 'ydades - Sai fora! (ou não)'.
+Linha 052 | Código:           <a href="https://youtu.be/3r6d3LSRAAk" target="_blank" rel="noopener noreferrer" class="link-simples">YouTube ↗</a>
+          Explicação: Link direto para abrir o vídeo 'https://youtu.be/3r6d3LSRAAk' no YouTube em nova aba.
+Linha 053 | Código:         </div>
+          Explicação: Fecha o bloco <div> correspondente.
+Linha 054 | Código:         <div class="video-box" data-youtube-id="3r6d3LSRAAk" data-title="ydades - Sai fora! (ou não)">
+          Explicação: Abre o player interativo 16:9 que carrega o vídeo do YouTube (ID: 3r6d3LSRAAk) ao ser clicado.
+Linha 055 | Código:           <img
+          Explicação: Inicia a tag de imagem da miniatura (thumbnail) de pré-visualização do vídeo.
+Linha 056 | Código:             src="https://i.ytimg.com/vi/3r6d3LSRAAk/hqdefault.jpg"
+          Explicação: Define a URL da capa (thumbnail) oficial de alta qualidade do vídeo no YouTube.
+Linha 057 | Código:             onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/3r6d3LSRAAk/mqdefault.jpg';"
+          Explicação: Plano de segurança: se a miniatura principal falhar, carrega automaticamente a versão média (mqdefault.jpg).
+Linha 058 | Código:             alt="ydades - Sai fora! (ou não)"
+          Explicação: Define o texto alternativo descritivo da miniatura do vídeo.
+Linha 059 | Código:             class="video-thumb">
+          Explicação: Aplica a classe CSS 'video-thumb' para cobrir toda a caixa 16:9 e fecha a tag <img>.
+Linha 060 | Código:           <span class="video-play-btn">▶ Assistir</span>
+          Explicação: Exibe o botão central '▶ Assistir' sobre a miniatura antes de iniciar o vídeo.
+Linha 061 | Código:         </div>
+          Explicação: Fecha o bloco <div> correspondente.
+Linha 062 | Código:       </article>
+          Explicação: Fecha o cartão <article>.
+Linha 063 | Código: 
+          Explicação: Linha em branco para separação visual e organização da leitura do código.
+Linha 064 | Código:       <article class="clipe-item">
+          Explicação: Abre o bloco individual de um videoclipe com título, link externo e player.
+Linha 065 | Código:         <div class="clipe-topo">
+          Explicação: Abre a barra superior do clipe alinhando o nome da música à esquerda e o link do YouTube à direita.
+Linha 066 | Código:           <h2>vini d yo - Eu Sonhei Com Um Anjo.</h2>
+          Explicação: Exibe o título do videoclipe: 'vini d yo - Eu Sonhei Com Um Anjo.'.
+Linha 067 | Código:           <a href="https://youtu.be/RfUNEWwp1KQ" target="_blank" rel="noopener noreferrer" class="link-simples">YouTube ↗</a>
+          Explicação: Link direto para abrir o vídeo 'https://youtu.be/RfUNEWwp1KQ' no YouTube em nova aba.
+Linha 068 | Código:         </div>
+          Explicação: Fecha o bloco <div> correspondente.
+Linha 069 | Código:         <div class="video-box" data-youtube-id="RfUNEWwp1KQ" data-title="vini d yo - Eu Sonhei Com Um Anjo.">
+          Explicação: Abre o player interativo 16:9 que carrega o vídeo do YouTube (ID: RfUNEWwp1KQ) ao ser clicado.
+Linha 070 | Código:           <img
+          Explicação: Inicia a tag de imagem da miniatura (thumbnail) de pré-visualização do vídeo.
+Linha 071 | Código:             src="https://i.ytimg.com/vi/RfUNEWwp1KQ/hqdefault.jpg"
+          Explicação: Define a URL da capa (thumbnail) oficial de alta qualidade do vídeo no YouTube.
+Linha 072 | Código:             onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/RfUNEWwp1KQ/mqdefault.jpg';"
+          Explicação: Plano de segurança: se a miniatura principal falhar, carrega automaticamente a versão média (mqdefault.jpg).
+Linha 073 | Código:             alt="vini d yo - Eu Sonhei Com Um Anjo."
+          Explicação: Define o texto alternativo descritivo da miniatura do vídeo.
+Linha 074 | Código:             class="video-thumb">
+          Explicação: Aplica a classe CSS 'video-thumb' para cobrir toda a caixa 16:9 e fecha a tag <img>.
+Linha 075 | Código:           <span class="video-play-btn">▶ Assistir</span>
+          Explicação: Exibe o botão central '▶ Assistir' sobre a miniatura antes de iniciar o vídeo.
+Linha 076 | Código:         </div>
+          Explicação: Fecha o bloco <div> correspondente.
+Linha 077 | Código:       </article>
+          Explicação: Fecha o cartão <article>.
+Linha 078 | Código: 
+          Explicação: Linha em branco para separação visual e organização da leitura do código.
+Linha 079 | Código:     </section>
+          Explicação: Fecha o bloco de seção <section>.
+Linha 080 | Código: 
+          Explicação: Linha em branco para separação visual e organização da leitura do código.
+Linha 081 | Código:     <div class="home-bloco-titulo">Canais & Perfis</div>
+          Explicação: Exibe o subtítulo discreto de seção em caixa alta: 'Canais & Perfis'.
+Linha 082 | Código:     <section class="grade-integrantes">
+          Explicação: Abre a grade de 3 colunas que organiza os cards individuais de cada integrante.
+Linha 083 | Código:         <article class="card-integrante">
+          Explicação: Abre o card estruturado de um integrante com cabeçalho, identificação e botões de plataforma.
+Linha 084 | Código:           <div>
+          Explicação: Abre um agrupamento interno <div> para manter cabeçalho e nome unidos no topo do card.
+Linha 085 | Código:             <div class="card-integrante-topo">
+          Explicação: Abre a barra superior de arquivo do card do integrante.
+Linha 086 | Código:               <span>01 // KWC</span>
+          Explicação: Exibe a etiqueta de índice de arquivo do integrante: '01 // KWC'.
+Linha 087 | Código:               <span class="card-integrante-ponto" aria-hidden="true"></span>
+          Explicação: Exibe o pequeno marcador visual quadrado em vermelho característico do site.
+Linha 088 | Código:             </div>
+          Explicação: Fecha o bloco <div> correspondente.
+Linha 089 | Código:             <div class="card-integrante-identidade">
+          Explicação: Abre o bloco de nome artístico e arroba (@) do integrante.
+Linha 090 | Código:               <span class="card-integrante-nome">BERNACHI</span>
+          Explicação: Exibe o nome artístico do integrante em destaque: 'BERNACHI'.
+Linha 091 | Código:               <span class="card-integrante-arroba">@bernachii</span>
+          Explicação: Exibe o identificador (@) do integrante: '@bernachii'.
+Linha 092 | Código:             </div>
+          Explicação: Fecha o bloco <div> correspondente.
+Linha 093 | Código:           </div>
+          Explicação: Fecha o bloco <div> correspondente.
+Linha 094 | Código:           <div class="card-integrante-acoes">
+          Explicação: Abre o contêiner dos botões estruturados de YouTube e Spotify do integrante.
+Linha 095 | Código:             <a href="https://youtube.com/@bernachii?si=62LSRYu8w4L4Tr4J" target="_blank" rel="noopener noreferrer" class="btn-plataforma yt">
+          Explicação: Abre o botão estruturado do canal oficial no YouTube (https://youtube.com/@bernachii?si=62LSRYu8w4L4Tr4J) em nova aba.
+Linha 096 | Código:               <span class="btn-plataforma-esq">
+          Explicação: Agrupa o ícone vetorial (SVG) e os textos à esquerda dentro do botão da plataforma.
+Linha 097 | Código:                 <svg class="btn-plataforma-icone" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31.4 31.4 0 0 0 0 12a31.4 31.4 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1A31.4 31.4 0 0 0 24 12a31.4 31.4 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg>
+          Explicação: Renderiza o ícone vetorial (SVG) do YouTube dentro do botão.
+Linha 098 | Código:                 <span class="btn-plataforma-info">
+          Explicação: Agrupa o nome da plataforma e o subtítulo descritivo em coluna.
+Linha 099 | Código:                   <span class="btn-plataforma-nome">YouTube</span>
+          Explicação: Exibe o nome da plataforma em caixa alta: 'YouTube'.
+Linha 100 | Código:                   <span class="btn-plataforma-sub">Canal oficial</span>
+          Explicação: Exibe a descrição curta abaixo do nome da plataforma: 'Canal oficial'.
+Linha 101 | Código:                 </span>
+          Explicação: Fecha o elemento inline <span>.
+Linha 102 | Código:               </span>
+          Explicação: Fecha o elemento inline <span>.
+Linha 103 | Código:               <span class="btn-plataforma-seta">↗</span>
+          Explicação: Exibe a seta diagonal indicando que o link abre externamente.
+Linha 104 | Código:             </a>
+          Explicação: Fecha o elemento de link <a>.
+Linha 105 | Código:             <a href="https://open.spotify.com/intl-pt/artist/3rj2D2WqWjVqC5jO2tAVUp?si=RdwxXyuqTR6toQpie2M3OQ" target="_blank" rel="noopener noreferrer" class="btn-plataforma sp">
+          Explicação: Abre o botão estruturado do perfil oficial no Spotify (https://open.spotify.com/intl-pt/artist/3rj2D2WqWjVqC5jO2tAVUp?si=RdwxXyuqTR6toQpie2M3OQ) em nova aba.
+Linha 106 | Código:               <span class="btn-plataforma-esq">
+          Explicação: Agrupa o ícone vetorial (SVG) e os textos à esquerda dentro do botão da plataforma.
+Linha 107 | Código:                 <svg class="btn-plataforma-icone" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0a12 12 0 1 0 0 24 12 12 0 0 0 0-24zm5.5 17.3a.75.75 0 0 1-1.03.25c-2.82-1.72-6.37-2.11-10.55-1.15a.75.75 0 1 1-.33-1.46c4.57-1.04 8.49-.59 11.66 1.34.35.21.46.67.25 1.02zm1.47-3.27a.94.94 0 0 1-1.29.31c-3.23-1.98-8.15-2.56-11.97-1.4a.94.94 0 1 1-.55-1.8c4.36-1.32 9.78-.68 13.5 1.6.44.27.58.85.31 1.29zm.13-3.4C15.22 8.33 8.82 8.12 5.12 9.24a1.12 1.12 0 1 1-.65-2.15c4.25-1.29 11.32-1.04 15.79 1.61a1.12 1.12 0 0 1-1.16 1.93z"/></svg>
+          Explicação: Renderiza o ícone vetorial (SVG) do Spotify dentro do botão.
+Linha 108 | Código:                 <span class="btn-plataforma-info">
+          Explicação: Agrupa o nome da plataforma e o subtítulo descritivo em coluna.
+Linha 109 | Código:                   <span class="btn-plataforma-nome">Spotify</span>
+          Explicação: Exibe o nome da plataforma em caixa alta: 'Spotify'.
+Linha 110 | Código:                   <span class="btn-plataforma-sub">Perfil de artista</span>
+          Explicação: Exibe a descrição curta abaixo do nome da plataforma: 'Perfil de artista'.
+Linha 111 | Código:                 </span>
+          Explicação: Fecha o elemento inline <span>.
+Linha 112 | Código:               </span>
+          Explicação: Fecha o elemento inline <span>.
+Linha 113 | Código:               <span class="btn-plataforma-seta">↗</span>
+          Explicação: Exibe a seta diagonal indicando que o link abre externamente.
+Linha 114 | Código:             </a>
+          Explicação: Fecha o elemento de link <a>.
+Linha 115 | Código:           </div>
+          Explicação: Fecha o bloco <div> correspondente.
+Linha 116 | Código:         </article>
+          Explicação: Fecha o cartão <article>.
+Linha 117 | Código: 
+          Explicação: Linha em branco para separação visual e organização da leitura do código.
+Linha 118 | Código:         <article class="card-integrante">
+          Explicação: Abre o card estruturado de um integrante com cabeçalho, identificação e botões de plataforma.
+Linha 119 | Código:           <div>
+          Explicação: Abre um agrupamento interno <div> para manter cabeçalho e nome unidos no topo do card.
+Linha 120 | Código:             <div class="card-integrante-topo">
+          Explicação: Abre a barra superior de arquivo do card do integrante.
+Linha 121 | Código:               <span>02 // KWC</span>
+          Explicação: Exibe a etiqueta de índice de arquivo do integrante: '02 // KWC'.
+Linha 122 | Código:               <span class="card-integrante-ponto" aria-hidden="true"></span>
+          Explicação: Exibe o pequeno marcador visual quadrado em vermelho característico do site.
+Linha 123 | Código:             </div>
+          Explicação: Fecha o bloco <div> correspondente.
+Linha 124 | Código:             <div class="card-integrante-identidade">
+          Explicação: Abre o bloco de nome artístico e arroba (@) do integrante.
+Linha 125 | Código:               <span class="card-integrante-nome">ydades</span>
+          Explicação: Exibe o nome artístico do integrante em destaque: 'ydades'.
+Linha 126 | Código:               <span class="card-integrante-arroba">@ydades</span>
+          Explicação: Exibe o identificador (@) do integrante: '@ydades'.
+Linha 127 | Código:             </div>
+          Explicação: Fecha o bloco <div> correspondente.
+Linha 128 | Código:           </div>
+          Explicação: Fecha o bloco <div> correspondente.
+Linha 129 | Código:           <div class="card-integrante-acoes">
+          Explicação: Abre o contêiner dos botões estruturados de YouTube e Spotify do integrante.
+Linha 130 | Código:             <a href="https://youtube.com/@ydades?si=I-632-VYRHBic9f3" target="_blank" rel="noopener noreferrer" class="btn-plataforma yt">
+          Explicação: Abre o botão estruturado do canal oficial no YouTube (https://youtube.com/@ydades?si=I-632-VYRHBic9f3) em nova aba.
+Linha 131 | Código:               <span class="btn-plataforma-esq">
+          Explicação: Agrupa o ícone vetorial (SVG) e os textos à esquerda dentro do botão da plataforma.
+Linha 132 | Código:                 <svg class="btn-plataforma-icone" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31.4 31.4 0 0 0 0 12a31.4 31.4 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1A31.4 31.4 0 0 0 24 12a31.4 31.4 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg>
+          Explicação: Renderiza o ícone vetorial (SVG) do YouTube dentro do botão.
+Linha 133 | Código:                 <span class="btn-plataforma-info">
+          Explicação: Agrupa o nome da plataforma e o subtítulo descritivo em coluna.
+Linha 134 | Código:                   <span class="btn-plataforma-nome">YouTube</span>
+          Explicação: Exibe o nome da plataforma em caixa alta: 'YouTube'.
+Linha 135 | Código:                   <span class="btn-plataforma-sub">Canal oficial</span>
+          Explicação: Exibe a descrição curta abaixo do nome da plataforma: 'Canal oficial'.
+Linha 136 | Código:                 </span>
+          Explicação: Fecha o elemento inline <span>.
+Linha 137 | Código:               </span>
+          Explicação: Fecha o elemento inline <span>.
+Linha 138 | Código:               <span class="btn-plataforma-seta">↗</span>
+          Explicação: Exibe a seta diagonal indicando que o link abre externamente.
+Linha 139 | Código:             </a>
+          Explicação: Fecha o elemento de link <a>.
+Linha 140 | Código:             <a href="https://open.spotify.com/intl-pt/artist/15rkq0vRiVPdabRTmDzaWC?si=bbpd2zK7SziAHfOvx-FnwQ" target="_blank" rel="noopener noreferrer" class="btn-plataforma sp">
+          Explicação: Abre o botão estruturado do perfil oficial no Spotify (https://open.spotify.com/intl-pt/artist/15rkq0vRiVPdabRTmDzaWC?si=bbpd2zK7SziAHfOvx-FnwQ) em nova aba.
+Linha 141 | Código:               <span class="btn-plataforma-esq">
+          Explicação: Agrupa o ícone vetorial (SVG) e os textos à esquerda dentro do botão da plataforma.
+Linha 142 | Código:                 <svg class="btn-plataforma-icone" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0a12 12 0 1 0 0 24 12 12 0 0 0 0-24zm5.5 17.3a.75.75 0 0 1-1.03.25c-2.82-1.72-6.37-2.11-10.55-1.15a.75.75 0 1 1-.33-1.46c4.57-1.04 8.49-.59 11.66 1.34.35.21.46.67.25 1.02zm1.47-3.27a.94.94 0 0 1-1.29.31c-3.23-1.98-8.15-2.56-11.97-1.4a.94.94 0 1 1-.55-1.8c4.36-1.32 9.78-.68 13.5 1.6.44.27.58.85.31 1.29zm.13-3.4C15.22 8.33 8.82 8.12 5.12 9.24a1.12 1.12 0 1 1-.65-2.15c4.25-1.29 11.32-1.04 15.79 1.61a1.12 1.12 0 0 1-1.16 1.93z"/></svg>
+          Explicação: Renderiza o ícone vetorial (SVG) do Spotify dentro do botão.
+Linha 143 | Código:                 <span class="btn-plataforma-info">
+          Explicação: Agrupa o nome da plataforma e o subtítulo descritivo em coluna.
+Linha 144 | Código:                   <span class="btn-plataforma-nome">Spotify</span>
+          Explicação: Exibe o nome da plataforma em caixa alta: 'Spotify'.
+Linha 145 | Código:                   <span class="btn-plataforma-sub">Perfil de artista</span>
+          Explicação: Exibe a descrição curta abaixo do nome da plataforma: 'Perfil de artista'.
+Linha 146 | Código:                 </span>
+          Explicação: Fecha o elemento inline <span>.
+Linha 147 | Código:               </span>
+          Explicação: Fecha o elemento inline <span>.
+Linha 148 | Código:               <span class="btn-plataforma-seta">↗</span>
+          Explicação: Exibe a seta diagonal indicando que o link abre externamente.
+Linha 149 | Código:             </a>
+          Explicação: Fecha o elemento de link <a>.
+Linha 150 | Código:           </div>
+          Explicação: Fecha o bloco <div> correspondente.
+Linha 151 | Código:         </article>
+          Explicação: Fecha o cartão <article>.
+Linha 152 | Código: 
+          Explicação: Linha em branco para separação visual e organização da leitura do código.
+Linha 153 | Código:         <article class="card-integrante">
+          Explicação: Abre o card estruturado de um integrante com cabeçalho, identificação e botões de plataforma.
+Linha 154 | Código:           <div>
+          Explicação: Abre um agrupamento interno <div> para manter cabeçalho e nome unidos no topo do card.
+Linha 155 | Código:             <div class="card-integrante-topo">
+          Explicação: Abre a barra superior de arquivo do card do integrante.
+Linha 156 | Código:               <span>03 // KWC</span>
+          Explicação: Exibe a etiqueta de índice de arquivo do integrante: '03 // KWC'.
+Linha 157 | Código:               <span class="card-integrante-ponto" aria-hidden="true"></span>
+          Explicação: Exibe o pequeno marcador visual quadrado em vermelho característico do site.
+Linha 158 | Código:             </div>
+          Explicação: Fecha o bloco <div> correspondente.
+Linha 159 | Código:             <div class="card-integrante-identidade">
+          Explicação: Abre o bloco de nome artístico e arroba (@) do integrante.
+Linha 160 | Código:               <span class="card-integrante-nome">vini d yo</span>
+          Explicação: Exibe o nome artístico do integrante em destaque: 'vini d yo'.
+Linha 161 | Código:               <span class="card-integrante-arroba">@vinidyo</span>
+          Explicação: Exibe o identificador (@) do integrante: '@vinidyo'.
+Linha 162 | Código:             </div>
+          Explicação: Fecha o bloco <div> correspondente.
+Linha 163 | Código:           </div>
+          Explicação: Fecha o bloco <div> correspondente.
+Linha 164 | Código:           <div class="card-integrante-acoes">
+          Explicação: Abre o contêiner dos botões estruturados de YouTube e Spotify do integrante.
+Linha 165 | Código:             <a href="https://youtube.com/@vinidyo?si=XSL-nsKA2EfxUhC5" target="_blank" rel="noopener noreferrer" class="btn-plataforma yt">
+          Explicação: Abre o botão estruturado do canal oficial no YouTube (https://youtube.com/@vinidyo?si=XSL-nsKA2EfxUhC5) em nova aba.
+Linha 166 | Código:               <span class="btn-plataforma-esq">
+          Explicação: Agrupa o ícone vetorial (SVG) e os textos à esquerda dentro do botão da plataforma.
+Linha 167 | Código:                 <svg class="btn-plataforma-icone" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31.4 31.4 0 0 0 0 12a31.4 31.4 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1A31.4 31.4 0 0 0 24 12a31.4 31.4 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg>
+          Explicação: Renderiza o ícone vetorial (SVG) do YouTube dentro do botão.
+Linha 168 | Código:                 <span class="btn-plataforma-info">
+          Explicação: Agrupa o nome da plataforma e o subtítulo descritivo em coluna.
+Linha 169 | Código:                   <span class="btn-plataforma-nome">YouTube</span>
+          Explicação: Exibe o nome da plataforma em caixa alta: 'YouTube'.
+Linha 170 | Código:                   <span class="btn-plataforma-sub">Canal oficial</span>
+          Explicação: Exibe a descrição curta abaixo do nome da plataforma: 'Canal oficial'.
+Linha 171 | Código:                 </span>
+          Explicação: Fecha o elemento inline <span>.
+Linha 172 | Código:               </span>
+          Explicação: Fecha o elemento inline <span>.
+Linha 173 | Código:               <span class="btn-plataforma-seta">↗</span>
+          Explicação: Exibe a seta diagonal indicando que o link abre externamente.
+Linha 174 | Código:             </a>
+          Explicação: Fecha o elemento de link <a>.
+Linha 175 | Código:             <a href="https://open.spotify.com/intl-pt/artist/5bFeitouSJloVcZe7eHbgd?si=4bkpC09TTzetz8mjnxqD2A" target="_blank" rel="noopener noreferrer" class="btn-plataforma sp">
+          Explicação: Abre o botão estruturado do perfil oficial no Spotify (https://open.spotify.com/intl-pt/artist/5bFeitouSJloVcZe7eHbgd?si=4bkpC09TTzetz8mjnxqD2A) em nova aba.
+Linha 176 | Código:               <span class="btn-plataforma-esq">
+          Explicação: Agrupa o ícone vetorial (SVG) e os textos à esquerda dentro do botão da plataforma.
+Linha 177 | Código:                 <svg class="btn-plataforma-icone" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0a12 12 0 1 0 0 24 12 12 0 0 0 0-24zm5.5 17.3a.75.75 0 0 1-1.03.25c-2.82-1.72-6.37-2.11-10.55-1.15a.75.75 0 1 1-.33-1.46c4.57-1.04 8.49-.59 11.66 1.34.35.21.46.67.25 1.02zm1.47-3.27a.94.94 0 0 1-1.29.31c-3.23-1.98-8.15-2.56-11.97-1.4a.94.94 0 1 1-.55-1.8c4.36-1.32 9.78-.68 13.5 1.6.44.27.58.85.31 1.29zm.13-3.4C15.22 8.33 8.82 8.12 5.12 9.24a1.12 1.12 0 1 1-.65-2.15c4.25-1.29 11.32-1.04 15.79 1.61a1.12 1.12 0 0 1-1.16 1.93z"/></svg>
+          Explicação: Renderiza o ícone vetorial (SVG) do Spotify dentro do botão.
+Linha 178 | Código:                 <span class="btn-plataforma-info">
+          Explicação: Agrupa o nome da plataforma e o subtítulo descritivo em coluna.
+Linha 179 | Código:                   <span class="btn-plataforma-nome">Spotify</span>
+          Explicação: Exibe o nome da plataforma em caixa alta: 'Spotify'.
+Linha 180 | Código:                   <span class="btn-plataforma-sub">Perfil de artista</span>
+          Explicação: Exibe a descrição curta abaixo do nome da plataforma: 'Perfil de artista'.
+Linha 181 | Código:                 </span>
+          Explicação: Fecha o elemento inline <span>.
+Linha 182 | Código:               </span>
+          Explicação: Fecha o elemento inline <span>.
+Linha 183 | Código:               <span class="btn-plataforma-seta">↗</span>
+          Explicação: Exibe a seta diagonal indicando que o link abre externamente.
+Linha 184 | Código:             </a>
+          Explicação: Fecha o elemento de link <a>.
+Linha 185 | Código:           </div>
+          Explicação: Fecha o bloco <div> correspondente.
+Linha 186 | Código:         </article>
+          Explicação: Fecha o cartão <article>.
+Linha 187 | Código:     </section>
+          Explicação: Fecha o bloco de seção <section>.
+Linha 188 | Código:   </main>
+          Explicação: Fecha a área de conteúdo principal <main>.
+Linha 189 | Código: 
+          Explicação: Linha em branco para separação visual e organização da leitura do código.
+Linha 190 | Código:   <footer class="rodape">
+          Explicação: Abre o rodapé discreto na base da página.
+Linha 191 | Código:     <div class="container">KidzWhocry</div>
+          Explicação: Exibe a assinatura 'KidzWhocry' centralizada no rodapé.
+Linha 192 | Código:   </footer>
+          Explicação: Fecha o rodapé <footer>.
+Linha 193 | Código: 
+          Explicação: Linha em branco para separação visual e organização da leitura do código.
+Linha 194 | Código:   <script src="js/script.js"></script>
+          Explicação: Carrega e executa o arquivo JavaScript principal (js/script.js) ao final do carregamento da página.
+Linha 195 | Código: </body>
+          Explicação: Fecha o corpo visível <body> da página.
+Linha 196 | Código: </html>
+          Explicação: Encerra o documento HTML.
+
+================================================================================
+ARQUIVO: fotos.html (Total: 83 linhas)
+================================================================================
+Linha 001 | Código: <!DOCTYPE html>
+          Explicação: Declara ao navegador que o documento segue o padrão HTML5.
+Linha 002 | Código: <html lang="pt-BR">
+          Explicação: Abre a raiz do documento HTML e define o idioma principal como português do Brasil (pt-BR).
+Linha 003 | Código: <head>
+          Explicação: Abre a seção de metadados (configurações, título, fontes e CSS) que não aparecem diretamente na tela.
+Linha 004 | Código:   <meta charset="UTF-8">
+          Explicação: Define a codificação de caracteres UTF-8 para acentos e símbolos (como ↗ e —) funcionarem corretamente.
+Linha 005 | Código:   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+          Explicação: Ajusta a escala e largura da página para funcionar corretamente em celulares e telas menores.
+Linha 006 | Código:   <title>Fotos — KidzWhocry</title>
+          Explicação: Define o título exibido na aba do navegador: 'Fotos — KidzWhocry'.
+Linha 007 | Código:   <link rel="icon" type="image/png" href="img/kidzwhocry-logo.png">
+          Explicação: Define o ícone (favicon) exibido na aba do navegador usando a logo do coletivo.
+Linha 008 | Código:   <link rel="preconnect" href="https://fonts.googleapis.com">
+          Explicação: Inicia conexão antecipada com o servidor do Google Fonts para acelerar o carregamento da fonte.
+Linha 009 | Código:   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+          Explicação: Inicia conexão antecipada com o servidor de arquivos de fonte estática do Google (gstatic).
+Linha 010 | Código:   <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+          Explicação: Importa a fonte monoespaçada 'Space Mono' nos pesos 400 (normal) e 700 (negrito).
+Linha 011 | Código:   <link rel="stylesheet" href="css/style.css">
+          Explicação: Conecta este arquivo HTML à folha de estilos principal localizada em css/style.css.
+Linha 012 | Código: </head>
+          Explicação: Fecha a seção de metadados <head>.
+Linha 013 | Código: <body>
+          Explicação: Abre o corpo visível da página com o fundo preto padrão (#060607) do site.
+Linha 014 | Código:   <header class="topo">
+          Explicação: Abre o cabeçalho padrão das páginas internas com borda inferior sutil.
+Linha 015 | Código:     <div class="container">
+          Explicação: Abre um contêiner centralizado com largura máxima de 740px e margem lateral de 20px.
+Linha 016 | Código:       <div class="topo-titulo"><a href="index.html">KIDZWHOCRY</a></div>
+          Explicação: Exibe o título principal 'KIDZWHOCRY' em destaque e transforma o nome em link para a página inicial.
+Linha 017 | Código:       <nav class="nav-simples" aria-label="Menu">
+          Explicação: Abre a barra de navegação principal contendo os botões de cada área do site.
+Linha 018 | Código:         <a href="index.html" class="btn-area">Início</a>
+          Explicação: Cria o botão de navegação 'Início' que leva para 'index.html'.
+Linha 019 | Código:         <a href="discografia.html" class="btn-area">Discografia</a>
+          Explicação: Cria o botão de navegação 'Discografia' que leva para 'discografia.html'.
+Linha 020 | Código:         <a href="clipes.html" class="btn-area">Clipes</a>
+          Explicação: Cria o botão de navegação 'Clipes' que leva para 'clipes.html'.
+Linha 021 | Código:         <a href="fotos.html" class="btn-area ativo">Fotos</a>
+          Explicação: Cria o botão de navegação 'Fotos' que leva para 'fotos.html' (marcada como página ativa atual).
+Linha 022 | Código:       </nav>
+          Explicação: Fecha a barra de navegação <nav>.
+Linha 023 | Código:     </div>
+          Explicação: Fecha o bloco <div> correspondente.
+Linha 024 | Código:   </header>
+          Explicação: Fecha o bloco do cabeçalho <header>.
+Linha 025 | Código: 
+          Explicação: Linha em branco para separação visual e organização da leitura do código.
+Linha 026 | Código:   <main class="container secao">
+          Explicação: Abre a área de conteúdo principal da página dentro do contêiner central com espaçamento vertical.
+Linha 027 | Código:     <div class="cabecalho-pagina">
+          Explicação: Abre o cabeçalho interno da página com título e subtítulo centralizados.
+Linha 028 | Código:       <h1>Fotos</h1>
+          Explicação: Exibe o título principal da seção: 'Fotos'.
+Linha 029 | Código:     </div>
+          Explicação: Fecha o bloco <div> correspondente.
+Linha 030 | Código: 
+          Explicação: Linha em branco para separação visual e organização da leitura do código.
+Linha 031 | Código:     <!-- Para colocar fotos depois: salve na pasta img/ e troque <div class="polaroid-vazia"> por <img src="img/sua-foto.jpg" alt=""> -->
+          Explicação: Comentário explicativo no código (não aparece na tela): Para colocar fotos depois: salve na pasta img/ e troque <div class="polaroid-vazia"> por <img src="img/sua-foto.jpg" alt="">.
+Linha 032 | Código:     <section class="grade-polaroid">
+          Explicação: Abre a grade de 2 colunas que exibe os cartões Polaroid lado a lado.
+Linha 033 | Código: 
+          Explicação: Linha em branco para separação visual e organização da leitura do código.
+Linha 034 | Código:       <article class="polaroid">
+          Explicação: Abre um cartão em estilo Polaroid com papel bege claro e leve rotação.
+Linha 035 | Código:         <div class="polaroid-foto">
+          Explicação: Abre a moldura quadrada (1:1) onde fica a fotografia da Polaroid.
+Linha 036 | Código:           <img src="img/foto-01.jpg" alt="ydades escrevendo na parede - KidzWhocry">
+          Explicação: Exibe a imagem 'img/foto-01.jpg' com texto alternativo 'ydades escrevendo na parede - KidzWhocry'.
+Linha 037 | Código:         </div>
+          Explicação: Fecha o bloco <div> correspondente.
+Linha 038 | Código:         <div class="polaroid-legenda">
+          Explicação: Abre a área inferior da Polaroid destinada ao título, artista e ações.
+Linha 039 | Código:           <span class="polaroid-titulo">01 — ydades</span>
+          Explicação: Exibe o título em negrito na legenda da Polaroid: '01 — ydades'.
+Linha 040 | Código:           <span class="polaroid-sub">KidzWhocry</span>
+          Explicação: Exibe o subtítulo/artista na legenda da Polaroid: 'KidzWhocry'.
+Linha 041 | Código:         </div>
+          Explicação: Fecha o bloco <div> correspondente.
+Linha 042 | Código:       </article>
+          Explicação: Fecha o cartão <article>.
+Linha 043 | Código: 
+          Explicação: Linha em branco para separação visual e organização da leitura do código.
+Linha 044 | Código:       <article class="polaroid">
+          Explicação: Abre um cartão em estilo Polaroid com papel bege claro e leve rotação.
+Linha 045 | Código:         <div class="polaroid-foto">
+          Explicação: Abre a moldura quadrada (1:1) onde fica a fotografia da Polaroid.
+Linha 046 | Código:           <div class="polaroid-vazia">[ 02 ]</div>
+          Explicação: Exibe o espaço reservado escuro '[ 02 ]' aguardando uma futura foto.
+Linha 047 | Código:         </div>
+          Explicação: Fecha o bloco <div> correspondente.
+Linha 048 | Código:         <div class="polaroid-legenda">
+          Explicação: Abre a área inferior da Polaroid destinada ao título, artista e ações.
+Linha 049 | Código:           <span class="polaroid-titulo">Em breve</span>
+          Explicação: Exibe o título em negrito na legenda da Polaroid: 'Em breve'.
+Linha 050 | Código:           <span class="polaroid-sub">KidzWhocry</span>
+          Explicação: Exibe o subtítulo/artista na legenda da Polaroid: 'KidzWhocry'.
+Linha 051 | Código:         </div>
+          Explicação: Fecha o bloco <div> correspondente.
+Linha 052 | Código:       </article>
+          Explicação: Fecha o cartão <article>.
+Linha 053 | Código: 
+          Explicação: Linha em branco para separação visual e organização da leitura do código.
+Linha 054 | Código:       <article class="polaroid">
+          Explicação: Abre um cartão em estilo Polaroid com papel bege claro e leve rotação.
+Linha 055 | Código:         <div class="polaroid-foto">
+          Explicação: Abre a moldura quadrada (1:1) onde fica a fotografia da Polaroid.
+Linha 056 | Código:           <div class="polaroid-vazia">[ 03 ]</div>
+          Explicação: Exibe o espaço reservado escuro '[ 03 ]' aguardando uma futura foto.
+Linha 057 | Código:         </div>
+          Explicação: Fecha o bloco <div> correspondente.
+Linha 058 | Código:         <div class="polaroid-legenda">
+          Explicação: Abre a área inferior da Polaroid destinada ao título, artista e ações.
+Linha 059 | Código:           <span class="polaroid-titulo">Em breve</span>
+          Explicação: Exibe o título em negrito na legenda da Polaroid: 'Em breve'.
+Linha 060 | Código:           <span class="polaroid-sub">KidzWhocry</span>
+          Explicação: Exibe o subtítulo/artista na legenda da Polaroid: 'KidzWhocry'.
+Linha 061 | Código:         </div>
+          Explicação: Fecha o bloco <div> correspondente.
+Linha 062 | Código:       </article>
+          Explicação: Fecha o cartão <article>.
+Linha 063 | Código: 
+          Explicação: Linha em branco para separação visual e organização da leitura do código.
+Linha 064 | Código:       <article class="polaroid">
+          Explicação: Abre um cartão em estilo Polaroid com papel bege claro e leve rotação.
+Linha 065 | Código:         <div class="polaroid-foto">
+          Explicação: Abre a moldura quadrada (1:1) onde fica a fotografia da Polaroid.
+Linha 066 | Código:           <div class="polaroid-vazia">[ 04 ]</div>
+          Explicação: Exibe o espaço reservado escuro '[ 04 ]' aguardando uma futura foto.
+Linha 067 | Código:         </div>
+          Explicação: Fecha o bloco <div> correspondente.
+Linha 068 | Código:         <div class="polaroid-legenda">
+          Explicação: Abre a área inferior da Polaroid destinada ao título, artista e ações.
+Linha 069 | Código:           <span class="polaroid-titulo">Em breve</span>
+          Explicação: Exibe o título em negrito na legenda da Polaroid: 'Em breve'.
+Linha 070 | Código:           <span class="polaroid-sub">KidzWhocry</span>
+          Explicação: Exibe o subtítulo/artista na legenda da Polaroid: 'KidzWhocry'.
+Linha 071 | Código:         </div>
+          Explicação: Fecha o bloco <div> correspondente.
+Linha 072 | Código:       </article>
+          Explicação: Fecha o cartão <article>.
+Linha 073 | Código: 
+          Explicação: Linha em branco para separação visual e organização da leitura do código.
+Linha 074 | Código:     </section>
+          Explicação: Fecha o bloco de seção <section>.
+Linha 075 | Código:   </main>
+          Explicação: Fecha a área de conteúdo principal <main>.
+Linha 076 | Código: 
+          Explicação: Linha em branco para separação visual e organização da leitura do código.
+Linha 077 | Código:   <footer class="rodape">
+          Explicação: Abre o rodapé discreto na base da página.
+Linha 078 | Código:     <div class="container">KidzWhocry</div>
+          Explicação: Exibe a assinatura 'KidzWhocry' centralizada no rodapé.
+Linha 079 | Código:   </footer>
+          Explicação: Fecha o rodapé <footer>.
+Linha 080 | Código: 
+          Explicação: Linha em branco para separação visual e organização da leitura do código.
+Linha 081 | Código:   <script src="js/script.js"></script>
+          Explicação: Carrega e executa o arquivo JavaScript principal (js/script.js) ao final do carregamento da página.
+Linha 082 | Código: </body>
+          Explicação: Fecha o corpo visível <body> da página.
+Linha 083 | Código: </html>
+          Explicação: Encerra o documento HTML.
+
+================================================================================
+ARQUIVO: css/style.css (Total: 751 linhas)
+================================================================================
+Linha 001 | Código: /* Estilos - KidzWhocry */
+          Explicação: Comentário de documentação CSS: Estilos - KidzWhocry.
+Linha 002 | Código: 
+          Explicação: Linha em branco para separar blocos de estilos CSS.
+Linha 003 | Código: :root {
+          Explicação: Inicia o seletor raiz onde são declaradas as variáveis globais de cores e fontes do site.
+Linha 004 | Código:   --bg: #060607;
+          Explicação: Define a cor de fundo preto profundo característica do site (#060607).
+Linha 005 | Código:   --texto: #dad7d0;
+          Explicação: Define a cor principal dos textos em branco envelhecido (#dad7d0).
+Linha 006 | Código:   --texto-suave: #75726c;
+          Explicação: Define a cor cinza-quente para textos secundários e legendas discretas.
+Linha 007 | Código:   --linha: #1c1c21;
+          Explicação: Define a cor escura das linhas divisórias e bordas sutis.
+Linha 008 | Código:   --vermelho: #9c1f22;
+          Explicação: Define o vermelho escuro de destaque da identidade visual do coletivo.
+Linha 009 | Código:   --polaroid-papel: #eae6dd;
+          Explicação: Define a cor bege-papel das molduras Polaroid.
+Linha 010 | Código:   --polaroid-tinta: #141414;
+          Explicação: Define a cor escura da tinta usada nos textos dentro das Polaroids.
+Linha 011 | Código:   --polaroid-sub: #4a4843;
+          Explicação: Define a cor secundária dos subtítulos dentro das Polaroids.
+Linha 012 | Código:   --fonte-mono: 'Space Mono', 'Courier New', monospace;
+          Explicação: Define a família tipográfica monoespaçada padrão do site.
+Linha 013 | Código: }
+          Explicação: Fecha o bloco de regras CSS anterior.
+Linha 014 | Código: 
+          Explicação: Linha em branco para separar blocos de estilos CSS.
+Linha 015 | Código: * {
+          Explicação: Seleciona todos os elementos da página para resetar margens e espaçamentos.
+Linha 016 | Código:   box-sizing: border-box;
+          Explicação: Faz com que padding e borda sejam incluídos dentro da largura/altura total dos elementos.
+Linha 017 | Código:   margin: 0;
+          Explicação: Remove margens externas padrão dos navegadores.
+Linha 018 | Código:   padding: 0;
+          Explicação: Remove preenchimentos internos padrão dos navegadores.
+Linha 019 | Código: }
+          Explicação: Fecha o bloco de regras CSS anterior.
+Linha 020 | Código: 
+          Explicação: Linha em branco para separar blocos de estilos CSS.
+Linha 021 | Código: body {
+          Explicação: Estiliza o corpo geral de todas as páginas do site.
+Linha 022 | Código:   background-color: var(--bg);
+          Explicação: Aplica o fundo preto padrão definido na variável --bg.
+Linha 023 | Código:   color: var(--texto);
+          Explicação: Aplica a cor clara padrão de texto definida na variável --texto.
+Linha 024 | Código:   font-family: var(--fonte-mono);
+          Explicação: Aplica a fonte Space Mono em todo o documento.
+Linha 025 | Código:   font-size: 14px;
+          Explicação: Define o tamanho base da fonte como 14 pixels.
+Linha 026 | Código:   line-height: 1.5;
+          Explicação: Define o espaçamento entre linhas como 1,5 vezes o tamanho da fonte.
+Linha 027 | Código:   min-height: 100vh;
+          Explicação: Garante que a página ocupe pelo menos 100% da altura da janela.
+Linha 028 | Código:   display: flex;
+          Explicação: Transforma o body em contêiner flexível para manter o rodapé sempre na base.
+Linha 029 | Código:   flex-direction: column;
+          Explicação: Organiza cabeçalho, conteúdo principal e rodapé em coluna vertical.
+Linha 030 | Código:   position: relative;
+          Explicação: Estabelece contexto de posicionamento relativo para camadas internas.
+Linha 031 | Código: }
+          Explicação: Fecha o bloco de regras CSS anterior.
+Linha 032 | Código: 
+          Explicação: Linha em branco para separar blocos de estilos CSS.
+Linha 033 | Código: /* ==========================================================================
+          Explicação: Regra/seletor de estilização CSS: /* ==========================================================================
+Linha 034 | Código:    BACKGROUND DE NUVEM SUAVE + GRANULADO APENAS NA PÁGINA INICIAL
+          Explicação: Regra/seletor de estilização CSS: BACKGROUND DE NUVEM SUAVE + GRANULADO APENAS NA PÁGINA INICIAL
+Linha 035 | Código:    ========================================================================== */
+          Explicação: Linha decorativa dentro do comentário de seção CSS.
+Linha 036 | Código: body.pagina-inicio {
+          Explicação: Estiliza especificamente o corpo da página inicial (index.html).
+Linha 037 | Código:   background-color: #060607;
+          Explicação: Mantém o preto profundo característico do site na página inicial.
+Linha 038 | Código:   overflow-x: hidden;
+          Explicação: Evita barra de rolagem horizontal causada pelo movimento suave das nuvens.
+Linha 039 | Código: }
+          Explicação: Fecha o bloco de regras CSS anterior.
+Linha 040 | Código: 
+          Explicação: Linha em branco para separar blocos de estilos CSS.
+Linha 041 | Código: body.pagina-inicio::before {
+          Explicação: Cria uma camada pseudo-elemento fixa para o efeito de nuvens escuras suaves no Início.
+Linha 042 | Código:   content: "";
+          Explicação: Necessário para renderizar o pseudo-elemento visual decorativo.
+Linha 043 | Código:   position: fixed;
+          Explicação: Fixa o fundo de nuvens na tela mesmo durante a rolagem.
+Linha 044 | Código:   inset: -12%;
+          Explicação: Expande a camada 12% além das bordas para o movimento suave não revelar recortes.
+Linha 045 | Código:   z-index: 0;
+          Explicação: Posiciona a camada de nuvens atrás de todo o conteúdo clicável.
+Linha 046 | Código:   pointer-events: none;
+          Explicação: Garante que a camada decorativa nunca bloqueie cliques em botões ou links.
+Linha 047 | Código:   background-image:
+          Explicação: Define as camadas visuais de gradiente difuso e textura procedural SVG de nuvens.
+Linha 048 | Código:     radial-gradient(ellipse 52% 40% at 22% 24%, rgba(44, 44, 52, 0.34) 0%, rgba(6, 6, 7, 0) 72%),
+          Explicação: Camada de gradiente radial difuso em cinza-carvão translúcido para formar a nuvem suave.
+Linha 049 | Código:     radial-gradient(ellipse 58% 44% at 78% 36%, rgba(36, 36, 43, 0.30) 0%, rgba(6, 6, 7, 0) 74%),
+          Explicação: Camada de gradiente radial difuso em cinza-carvão translúcido para formar a nuvem suave.
+Linha 050 | Código:     radial-gradient(ellipse 64% 48% at 46% 76%, rgba(42, 40, 48, 0.28) 0%, rgba(6, 6, 7, 0) 75%),
+          Explicação: Camada de gradiente radial difuso em cinza-carvão translúcido para formar a nuvem suave.
+Linha 051 | Código:     url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='600' viewBox='0 0 600 600'%3E%3Cfilter id='nuvem'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.011 0.017' numOctaves='4' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 0.20  0 0 0 0 0.20  0 0 0 0 0.23  0 0 0 0.32 0'/%3E%3C/filter%3E%3Crect width='600' height='600' filter='url(%23nuvem)'/%3E%3C/svg%3E");
+          Explicação: Textura procedural SVG (feTurbulence) de baixa frequência criando o relevo orgânico das nuvens.
+Linha 052 | Código:   background-size: 100% 100%, 100% 100%, 100% 100%, 600px 600px;
+          Explicação: Define o tamanho de cada camada de gradiente e do padrão SVG de nuvem.
+Linha 053 | Código:   opacity: 0.78;
+          Explicação: Controla a transparência das nuvens para ficarem bem suaves sobre o fundo preto.
+Linha 054 | Código:   animation: nuvemSuave 28s ease-in-out infinite alternate;
+          Explicação: Anima lentamente a deriva das nuvens em ciclo contínuo de 28 segundos.
+Linha 055 | Código: }
+          Explicação: Fecha o bloco de regras CSS anterior.
+Linha 056 | Código: 
+          Explicação: Linha em branco para separar blocos de estilos CSS.
+Linha 057 | Código: body.pagina-inicio::after {
+          Explicação: Cria a segunda camada pseudo-elemento para o granulado analógico na página inicial.
+Linha 058 | Código:   content: "";
+          Explicação: Necessário para renderizar o pseudo-elemento visual decorativo.
+Linha 059 | Código:   position: fixed;
+          Explicação: Fixa o fundo de nuvens na tela mesmo durante a rolagem.
+Linha 060 | Código:   inset: 0;
+          Explicação: Faz o granulado cobrir 100% da área visível da janela.
+Linha 061 | Código:   z-index: 0;
+          Explicação: Posiciona a camada de nuvens atrás de todo o conteúdo clicável.
+Linha 062 | Código:   pointer-events: none;
+          Explicação: Garante que a camada decorativa nunca bloqueie cliques em botões ou links.
+Linha 063 | Código:   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180'%3E%3Cfilter id='grao'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23grao)' opacity='0.55'/%3E%3C/svg%3E");
+          Explicação: Textura procedural SVG (feTurbulence) de alta frequência criando o granulado fino de filme.
+Linha 064 | Código:   background-size: 180px 180px;
+          Explicação: Define o tamanho do ladrilho de ruído fino SVG.
+Linha 065 | Código:   opacity: 0.065;
+          Explicação: Mantém o granulado sutil para dar textura sem poluir o preto do site.
+Linha 066 | Código: }
+          Explicação: Fecha o bloco de regras CSS anterior.
+Linha 067 | Código: 
+          Explicação: Linha em branco para separar blocos de estilos CSS.
+Linha 068 | Código: @keyframes nuvemSuave {
+          Explicação: Define os quadros-chave da animação suave de flutuação das nuvens.
+Linha 069 | Código:   0% {
+          Explicação: Estado inicial da animação das nuvens.
+Linha 070 | Código:     transform: translate3d(-1.5%, -1%, 0) scale(1.02);
+          Explicação: Desloca levemente a camada de nuvem no início do ciclo.
+Linha 071 | Código:   }
+          Explicação: Fecha o bloco de regras CSS anterior.
+Linha 072 | Código:   100% {
+          Explicação: Estado final da animação das nuvens.
+Linha 073 | Código:     transform: translate3d(1.5%, 1.2%, 0) scale(1.06);
+          Explicação: Desloca suavemente a camada de nuvem até o ponto oposto.
+Linha 074 | Código:   }
+          Explicação: Fecha o bloco de regras CSS anterior.
+Linha 075 | Código: }
+          Explicação: Fecha o bloco de regras CSS anterior.
+Linha 076 | Código: 
+          Explicação: Linha em branco para separar blocos de estilos CSS.
+Linha 077 | Código: header,
+          Explicação: Seletor agrupado para o cabeçalho.
+Linha 078 | Código: main,
+          Explicação: Seletor agrupado para o conteúdo principal.
+Linha 079 | Código: footer {
+          Explicação: Seletor agrupado para o rodapé, garantindo que fiquem acima do fundo.
+Linha 080 | Código:   position: relative;
+          Explicação: Estabelece contexto de posicionamento relativo para camadas internas.
+Linha 081 | Código:   z-index: 1;
+          Explicação: Coloca cabeçalho, conteúdo e rodapé na camada 1, acima do background animado.
+Linha 082 | Código: }
+          Explicação: Fecha o bloco de regras CSS anterior.
+Linha 083 | Código: 
+          Explicação: Linha em branco para separar blocos de estilos CSS.
+Linha 084 | Código: main {
+          Explicação: Estiliza a área principal <main>.
+Linha 085 | Código:   flex: 1;
+          Explicação: Faz o conteúdo principal expandir para empurrar o rodapé até o fim da tela.
+Linha 086 | Código: }
+          Explicação: Fecha o bloco de regras CSS anterior.
+Linha 087 | Código: 
+          Explicação: Linha em branco para separar blocos de estilos CSS.
+Linha 088 | Código: img {
+          Explicação: Regra global para todas as imagens.
+Linha 089 | Código:   max-width: 100%;
+          Explicação: Impede que qualquer imagem ultrapasse a largura do seu contêiner.
+Linha 090 | Código:   display: block;
+          Explicação: Remove o espaço inferior padrão de imagens inline.
+Linha 091 | Código: }
+          Explicação: Fecha o bloco de regras CSS anterior.
+Linha 092 | Código: 
+          Explicação: Linha em branco para separar blocos de estilos CSS.
+Linha 093 | Código: a {
+          Explicação: Regra global para todos os links.
+Linha 094 | Código:   color: inherit;
+          Explicação: Faz os links herdarem a cor do elemento pai por padrão.
+Linha 095 | Código:   text-decoration: none;
+          Explicação: Remove o sublinhado azul padrão dos navegadores.
+Linha 096 | Código: }
+          Explicação: Fecha o bloco de regras CSS anterior.
+Linha 097 | Código: 
+          Explicação: Linha em branco para separar blocos de estilos CSS.
+Linha 098 | Código: .container {
+          Explicação: Define o contêiner centralizado padrão do layout.
+Linha 099 | Código:   width: 100%;
+          Explicação: Ocupa toda a largura disponível até o limite máximo.
+Linha 100 | Código:   max-width: 740px;
+          Explicação: Limita a largura máxima do conteúdo a 740 pixels.
+Linha 101 | Código:   margin: 0 auto;
+          Explicação: Centraliza o contêiner horizontalmente na tela.
+Linha 102 | Código:   padding: 0 20px;
+          Explicação: Adiciona respiro interno de 20px nas laterais.
+Linha 103 | Código: }
+          Explicação: Fecha o bloco de regras CSS anterior.
+Linha 104 | Código: 
+          Explicação: Linha em branco para separar blocos de estilos CSS.
+Linha 105 | Código: /* Topo simples estilo arquivo Odd Future */
+          Explicação: Comentário de documentação CSS: Topo simples estilo arquivo Odd Future.
+Linha 106 | Código: .topo {
+          Explicação: Estiliza o cabeçalho superior do site.
+Linha 107 | Código:   padding: 20px 0 18px 0;
+          Explicação: Define espaçamento interno superior e inferior do cabeçalho.
+Linha 108 | Código:   border-bottom: 1px solid var(--linha);
+          Explicação: Adiciona uma linha fina separando o cabeçalho do conteúdo.
+Linha 109 | Código:   text-align: center;
+          Explicação: Centraliza o texto e elementos dentro do cabeçalho.
+Linha 110 | Código: }
+          Explicação: Fecha o bloco de regras CSS anterior.
+Linha 111 | Código: 
+          Explicação: Linha em branco para separar blocos de estilos CSS.
+Linha 112 | Código: /* Topo da página inicial: botões bem em cima + nome do grupo */
+          Explicação: Comentário de documentação CSS: Topo da página inicial: botões bem em cima + nome do grupo.
+Linha 113 | Código: .topo-inicio {
+          Explicação: Ajuste específico do cabeçalho na página inicial.
+Linha 114 | Código:   padding: 14px 0 16px 0;
+          Explicação: Compacta levemente o topo da página inicial para destacar a Polaroid.
+Linha 115 | Código: }
+          Explicação: Fecha o bloco de regras CSS anterior.
+Linha 116 | Código: 
+          Explicação: Linha em branco para separar blocos de estilos CSS.
+Linha 117 | Código: .topo-inicio .nav-simples {
+          Explicação: Estiliza a barra de botões dentro do topo da página inicial.
+Linha 118 | Código:   margin-top: 0;
+          Explicação: Remove margem superior extra no topo da página inicial.
+Linha 119 | Código:   margin-bottom: 12px;
+          Explicação: Cria espaço entre os botões de navegação e o título KIDZWHOCRY.
+Linha 120 | Código: }
+          Explicação: Fecha o bloco de regras CSS anterior.
+Linha 121 | Código: 
+          Explicação: Linha em branco para separar blocos de estilos CSS.
+Linha 122 | Código: .topo-titulo {
+          Explicação: Estiliza o logotipo textual KIDZWHOCRY.
+Linha 123 | Código:   font-size: 1.35rem;
+          Explicação: Define o tamanho grande do título principal.
+Linha 124 | Código:   font-weight: 700;
+          Explicação: Aplica negrito ao título principal.
+Linha 125 | Código:   letter-spacing: 3px;
+          Explicação: Aumenta o espaçamento entre as letras para estética de arquivo/zine.
+Linha 126 | Código:   text-transform: uppercase;
+          Explicação: Transforma todo o texto em letras maiúsculas.
+Linha 127 | Código: }
+          Explicação: Fecha o bloco de regras CSS anterior.
+Linha 128 | Código: 
+          Explicação: Linha em branco para separar blocos de estilos CSS.
+Linha 129 | Código: /* ==========================================================================
+          Explicação: Regra/seletor de estilização CSS: /* ==========================================================================
+Linha 130 | Código:    BOTÕES DE NAVEGAÇÃO PARA CADA ÁREA DO SITE
+          Explicação: Regra/seletor de estilização CSS: BOTÕES DE NAVEGAÇÃO PARA CADA ÁREA DO SITE
+Linha 131 | Código:    ========================================================================== */
+          Explicação: Linha decorativa dentro do comentário de seção CSS.
+Linha 132 | Código: .nav-simples {
+          Explicação: Estiliza o contêiner dos botões de navegação entre as áreas do site.
+Linha 133 | Código:   margin-top: 14px;
+          Explicação: Adiciona espaço acima da barra de botões nas páginas internas.
+Linha 134 | Código:   display: flex;
+          Explicação: Transforma o body em contêiner flexível para manter o rodapé sempre na base.
+Linha 135 | Código:   justify-content: center;
+          Explicação: Centraliza vertical e horizontalmente a Polaroid de lançamento.
+Linha 136 | Código:   flex-wrap: wrap;
+          Explicação: Permite que os botões quebrem linha em telas muito estreitas.
+Linha 137 | Código:   gap: 10px;
+          Explicação: Define espaçamento uniforme de 10px entre cada botão.
+Linha 138 | Código: }
+          Explicação: Fecha o bloco de regras CSS anterior.
+Linha 139 | Código: 
+          Explicação: Linha em branco para separar blocos de estilos CSS.
+Linha 140 | Código: .btn-area {
+          Explicação: Estiliza cada botão individual das áreas do site (Início, Discografia, Clipes, Fotos).
+Linha 141 | Código:   display: inline-flex;
+          Explicação: Permite alinhamento preciso do texto dentro do botão.
+Linha 142 | Código:   align-items: center;
+          Explicação: Centraliza verticalmente o texto do botão.
+Linha 143 | Código:   justify-content: center;
+          Explicação: Centraliza vertical e horizontalmente a Polaroid de lançamento.
+Linha 144 | Código:   padding: 6px 14px;
+          Explicação: Define o preenchimento interno confortável do botão.
+Linha 145 | Código:   background-color: rgba(12, 12, 15, 0.92);
+          Explicação: Define o fundo escuro quase opaco do botão.
+Linha 146 | Código:   color: var(--texto-suave);
+          Explicação: Aplica cor cinza discreta.
+Linha 147 | Código:   border: 1px solid #2a2a32;
+          Explicação: Adiciona borda fina ao redor de cada botão.
+Linha 148 | Código:   box-shadow: 2px 2px 0 #16161b;
+          Explicação: Adiciona sombra sólida deslocada no estilo zine/cassete.
+Linha 149 | Código:   font-family: var(--fonte-mono);
+          Explicação: Aplica a fonte Space Mono em todo o documento.
+Linha 150 | Código:   font-size: 0.76rem;
+          Explicação: Define o tamanho compacto da letra nos botões.
+Linha 151 | Código:   font-weight: 700;
+          Explicação: Aplica negrito ao título principal.
+Linha 152 | Código:   letter-spacing: 1.4px;
+          Explicação: Aumenta o espaçamento entre caracteres nos botões.
+Linha 153 | Código:   text-transform: uppercase;
+          Explicação: Transforma todo o texto em letras maiúsculas.
+Linha 154 | Código:   transition: transform 0.16s ease, border-color 0.16s ease, background-color 0.16s ease, color 0.16s ease, box-shadow 0.16s ease;
+          Explicação: Define transições suaves para mudanças de cor, borda, sombra ou posição.
+Linha 155 | Código: }
+          Explicação: Fecha o bloco de regras CSS anterior.
+Linha 156 | Código: 
+          Explicação: Linha em branco para separar blocos de estilos CSS.
+Linha 157 | Código: .btn-area:hover {
+          Explicação: Define o visual interativo ao passar o mouse sobre qualquer botão de área.
+Linha 158 | Código:   color: #ffffff;
+          Explicação: Ilumina o texto para branco puro no hover ou estado ativo.
+Linha 159 | Código:   border-color: var(--vermelho);
+          Explicação: Destaca a borda com o vermelho característico do site.
+Linha 160 | Código:   background-color: #120d0e;
+          Explicação: Aplica leve tonalidade escura avermelhada no fundo ao passar o mouse.
+Linha 161 | Código:   box-shadow: 2px 2px 0 var(--vermelho);
+          Explicação: Muda a sombra deslocada para vermelho ao interagir.
+Linha 162 | Código:   transform: translate(-1px, -1px);
+          Explicação: Cria um leve efeito tátil de elevação no botão.
+Linha 163 | Código: }
+          Explicação: Fecha o bloco de regras CSS anterior.
+Linha 164 | Código: 
+          Explicação: Linha em branco para separar blocos de estilos CSS.
+Linha 165 | Código: .btn-area.ativo {
+          Explicação: Destaca o botão correspondente à área em que o usuário está no momento.
+Linha 166 | Código:   color: #ffffff;
+          Explicação: Ilumina o texto para branco puro no hover ou estado ativo.
+Linha 167 | Código:   border-color: var(--vermelho);
+          Explicação: Destaca a borda com o vermelho característico do site.
+Linha 168 | Código:   background-color: rgba(156, 31, 34, 0.18);
+          Explicação: Preenche o botão ativo com vermelho translúcido sutil.
+Linha 169 | Código:   box-shadow: 2px 2px 0 var(--vermelho);
+          Explicação: Muda a sombra deslocada para vermelho ao interagir.
+Linha 170 | Código: }
+          Explicação: Fecha o bloco de regras CSS anterior.
+Linha 171 | Código: 
+          Explicação: Linha em branco para separar blocos de estilos CSS.
+Linha 172 | Código: /* Conteúdo principal */
+          Explicação: Comentário de documentação CSS: Conteúdo principal.
+Linha 173 | Código: .secao {
+          Explicação: Define o espaçamento padrão das seções internas.
+Linha 174 | Código:   padding: 38px 0 56px 0;
+          Explicação: Define respiro superior de 38px e inferior de 56px.
+Linha 175 | Código: }
+          Explicação: Fecha o bloco de regras CSS anterior.
+Linha 176 | Código: 
+          Explicação: Linha em branco para separar blocos de estilos CSS.
+Linha 177 | Código: .secao-inicio {
+          Explicação: Ajusta o espaçamento da seção principal na página inicial.
+Linha 178 | Código:   padding-top: 0;
+          Explicação: Remove espaço superior para a primeira tela encaixar perfeitamente.
+Linha 179 | Código:   padding-bottom: 64px;
+          Explicação: Define espaçamento inferior antes do rodapé.
+Linha 180 | Código: }
+          Explicação: Fecha o bloco de regras CSS anterior.
+Linha 181 | Código: 
+          Explicação: Linha em branco para separar blocos de estilos CSS.
+Linha 182 | Código: .cabecalho-pagina {
+          Explicação: Estiliza o bloco de título no topo de cada página interna.
+Linha 183 | Código:   margin-bottom: 28px;
+          Explicação: Cria separação entre o cabeçalho da página e os itens abaixo.
+Linha 184 | Código:   text-align: center;
+          Explicação: Centraliza o texto e elementos dentro do cabeçalho.
+Linha 185 | Código: }
+          Explicação: Fecha o bloco de regras CSS anterior.
+Linha 186 | Código: 
+          Explicação: Linha em branco para separar blocos de estilos CSS.
+Linha 187 | Código: .cabecalho-pagina h1 {
+          Explicação: Estiliza o título H1 das páginas internas.
+Linha 188 | Código:   font-size: 1.05rem;
+          Explicação: Define o tamanho do título interno.
+Linha 189 | Código:   letter-spacing: 2px;
+          Explicação: Aplica espaçamento entre letras.
+Linha 190 | Código:   text-transform: uppercase;
+          Explicação: Transforma todo o texto em letras maiúsculas.
+Linha 191 | Código: }
+          Explicação: Fecha o bloco de regras CSS anterior.
+Linha 192 | Código: 
+          Explicação: Linha em branco para separar blocos de estilos CSS.
+Linha 193 | Código: .cabecalho-pagina p {
+          Explicação: Estiliza o parágrafo descritivo abaixo do título da página.
+Linha 194 | Código:   font-size: 0.78rem;
+          Explicação: Define tamanho menor para o subtítulo.
+Linha 195 | Código:   color: var(--texto-suave);
+          Explicação: Aplica cor cinza discreta.
+Linha 196 | Código:   margin-top: 4px;
+          Explicação: Cria pequena distância abaixo do H1.
+Linha 197 | Código: }
+          Explicação: Fecha o bloco de regras CSS anterior.
+Linha 198 | Código: 
+          Explicação: Linha em branco para separar blocos de estilos CSS.
+Linha 199 | Código: .link-simples {
+          Explicação: Estiliza links de ação secundários (como '← Voltar' e 'YouTube ↗').
+Linha 200 | Código:   display: inline-block;
+          Explicação: Permite aplicar borda inferior ajustada ao texto.
+Linha 201 | Código:   font-size: 0.78rem;
+          Explicação: Define tamanho menor para o subtítulo.
+Linha 202 | Código:   text-transform: uppercase;
+          Explicação: Transforma todo o texto em letras maiúsculas.
+Linha 203 | Código:   letter-spacing: 1px;
+          Explicação: Espaçamento entre letras.
+Linha 204 | Código:   color: var(--texto);
+          Explicação: Aplica a cor clara padrão de texto definida na variável --texto.
+Linha 205 | Código:   border-bottom: 1px solid var(--vermelho);
+          Explicação: Adiciona linha vermelha sob o link.
+Linha 206 | Código:   padding-bottom: 1px;
+          Explicação: Afasta ligeiramente a linha vermelha do texto.
+Linha 207 | Código: }
+          Explicação: Fecha o bloco de regras CSS anterior.
+Linha 208 | Código: 
+          Explicação: Linha em branco para separar blocos de estilos CSS.
+Linha 209 | Código: .link-simples:hover {
+          Explicação: Estado ao passar o mouse sobre links simples.
+Linha 210 | Código:   color: #ffffff;
+          Explicação: Ilumina o texto para branco puro no hover ou estado ativo.
+Linha 211 | Código:   border-bottom-color: #ffffff;
+          Explicação: Muda a linha inferior para branco puro no hover.
+Linha 212 | Código: }
+          Explicação: Fecha o bloco de regras CSS anterior.
+Linha 213 | Código: 
+          Explicação: Linha em branco para separar blocos de estilos CSS.
+Linha 214 | Código: /* ==========================================================================
+          Explicação: Regra/seletor de estilização CSS: /* ==========================================================================
+Linha 215 | Código:    PÁGINA INICIAL: Lançamento ocupa a tela inteira; redes só ao rolar
+          Explicação: Regra/seletor de estilização CSS: PÁGINA INICIAL: Lançamento ocupa a tela inteira; redes só ao rolar
+Linha 216 | Código:    ========================================================================== */
+          Explicação: Linha decorativa dentro do comentário de seção CSS.
+Linha 217 | Código: .hero-lancamento {
+          Explicação: Configura a área de destaque da primeira tela da página inicial.
+Linha 218 | Código:   width: 100%;
+          Explicação: Ocupa toda a largura disponível até o limite máximo.
+Linha 219 | Código:   min-height: calc(100vh - 92px);
+          Explicação: Garante que o lançamento ocupe a altura visível inicial da tela.
+Linha 220 | Código:   min-height: calc(100dvh - 92px);
+          Explicação: Usa unidade dinâmica dvh para precisão em navegadores de celular.
+Linha 221 | Código:   display: flex;
+          Explicação: Transforma o body em contêiner flexível para manter o rodapé sempre na base.
+Linha 222 | Código:   flex-direction: column;
+          Explicação: Organiza cabeçalho, conteúdo principal e rodapé em coluna vertical.
+Linha 223 | Código:   align-items: center;
+          Explicação: Centraliza verticalmente o texto do botão.
+Linha 224 | Código:   justify-content: center;
+          Explicação: Centraliza vertical e horizontalmente a Polaroid de lançamento.
+Linha 225 | Código:   padding: 20px 0 28px 0;
+          Explicação: Respiro interno superior e inferior da área de lançamento.
+Linha 226 | Código: }
+          Explicação: Fecha o bloco de regras CSS anterior.
+Linha 227 | Código: 
+          Explicação: Linha em branco para separar blocos de estilos CSS.
+Linha 228 | Código: .home-bloco-titulo {
+          Explicação: Estiliza os rótulos de seção ('Mais recente', 'Integrantes', 'Canais & Perfis').
+Linha 229 | Código:   font-size: 0.78rem;
+          Explicação: Define tamanho menor para o subtítulo.
+Linha 230 | Código:   letter-spacing: 2px;
+          Explicação: Aplica espaçamento entre letras.
+Linha 231 | Código:   text-transform: uppercase;
+          Explicação: Transforma todo o texto em letras maiúsculas.
+Linha 232 | Código:   color: var(--texto-suave);
+          Explicação: Aplica cor cinza discreta.
+Linha 233 | Código:   text-align: center;
+          Explicação: Centraliza o texto e elementos dentro do cabeçalho.
+Linha 234 | Código:   margin-bottom: 18px;
+          Explicação: Espaço entre o título da seção e o conteúdo abaixo.
+Linha 235 | Código: }
+          Explicação: Fecha o bloco de regras CSS anterior.
+Linha 236 | Código: 
+          Explicação: Linha em branco para separar blocos de estilos CSS.
+Linha 237 | Código: .home-redes {
+          Explicação: Configura a seção de integrantes revelada ao rolar a página inicial.
+Linha 238 | Código:   width: 100%;
+          Explicação: Ocupa toda a largura disponível até o limite máximo.
+Linha 239 | Código:   padding-top: 38px;
+          Explicação: Espaçamento acima dos cards dos integrantes.
+Linha 240 | Código:   border-top: 1px solid var(--linha);
+          Explicação: Linha divisória separando o lançamento da seção de integrantes.
+Linha 241 | Código:   display: flex;
+          Explicação: Transforma o body em contêiner flexível para manter o rodapé sempre na base.
+Linha 242 | Código:   flex-direction: column;
+          Explicação: Organiza cabeçalho, conteúdo principal e rodapé em coluna vertical.
+Linha 243 | Código:   align-items: center;
+          Explicação: Centraliza verticalmente o texto do botão.
+Linha 244 | Código: }
+          Explicação: Fecha o bloco de regras CSS anterior.
+Linha 245 | Código: 
+          Explicação: Linha em branco para separar blocos de estilos CSS.
+Linha 246 | Código: /* ==========================================================================
+          Explicação: Regra/seletor de estilização CSS: /* ==========================================================================
+Linha 247 | Código:    ESTRUTURA DE CARDS DOS INTEGRANTES (YOUTUBE + SPOTIFY)
+          Explicação: Regra/seletor de estilização CSS: ESTRUTURA DE CARDS DOS INTEGRANTES (YOUTUBE + SPOTIFY)
+Linha 248 | Código:    ========================================================================== */
+          Explicação: Linha decorativa dentro do comentário de seção CSS.
+Linha 249 | Código: .grade-integrantes {
+          Explicação: Cria a grade de 3 colunas para os cards dos integrantes (ydades, BERNACHI, vini d yo).
+Linha 250 | Código:   width: 100%;
+          Explicação: Ocupa toda a largura disponível até o limite máximo.
+Linha 251 | Código:   display: grid;
+          Explicação: Ativa o layout CSS Grid.
+Linha 252 | Código:   grid-template-columns: repeat(3, 1fr);
+          Explicação: Divide a largura em 3 colunas iguais no desktop.
+Linha 253 | Código:   gap: 16px;
+          Explicação: Define espaço de 16px entre cada card.
+Linha 254 | Código: }
+          Explicação: Fecha o bloco de regras CSS anterior.
+Linha 255 | Código: 
+          Explicação: Linha em branco para separar blocos de estilos CSS.
+Linha 256 | Código: .card-integrante {
+          Explicação: Estiliza cada card individual de integrante.
+Linha 257 | Código:   background-color: rgba(11, 11, 14, 0.94);
+          Explicação: Fundo escuro profundo coerente com o tema do site.
+Linha 258 | Código:   border: 1px solid #23232a;
+          Explicação: Borda fina escura delimitando o card.
+Linha 259 | Código:   box-shadow: 0 10px 24px rgba(0, 0, 0, 0.65);
+          Explicação: Sombra suave dando profundidade ao card.
+Linha 260 | Código:   display: flex;
+          Explicação: Transforma o body em contêiner flexível para manter o rodapé sempre na base.
+Linha 261 | Código:   flex-direction: column;
+          Explicação: Organiza cabeçalho, conteúdo principal e rodapé em coluna vertical.
+Linha 262 | Código:   justify-content: space-between;
+          Explicação: Coloca o código à esquerda e o ponto vermelho à direita.
+Linha 263 | Código:   transition: border-color 0.2s ease, transform 0.2s ease;
+          Explicação: Define transições suaves para mudanças de cor, borda, sombra ou posição.
+Linha 264 | Código: }
+          Explicação: Fecha o bloco de regras CSS anterior.
+Linha 265 | Código: 
+          Explicação: Linha em branco para separar blocos de estilos CSS.
+Linha 266 | Código: .card-integrante:hover {
+          Explicação: Efeito visual ao passar o mouse sobre o card do integrante.
+Linha 267 | Código:   border-color: #3a3a44;
+          Explicação: Clareia sutilmente a borda do card.
+Linha 268 | Código:   transform: translateY(-2px);
+          Explicação: Eleva o card em 2 pixels.
+Linha 269 | Código: }
+          Explicação: Fecha o bloco de regras CSS anterior.
+Linha 270 | Código: 
+          Explicação: Linha em branco para separar blocos de estilos CSS.
+Linha 271 | Código: .card-integrante-topo {
+          Explicação: Estiliza a faixa superior de catálogo ('01 // KWC') dentro de cada card.
+Linha 272 | Código:   display: flex;
+          Explicação: Transforma o body em contêiner flexível para manter o rodapé sempre na base.
+Linha 273 | Código:   align-items: center;
+          Explicação: Centraliza verticalmente o texto do botão.
+Linha 274 | Código:   justify-content: space-between;
+          Explicação: Coloca o código à esquerda e o ponto vermelho à direita.
+Linha 275 | Código:   padding: 7px 12px;
+          Explicação: Espaçamento interno da faixa superior.
+Linha 276 | Código:   border-bottom: 1px solid var(--linha);
+          Explicação: Adiciona uma linha fina separando o cabeçalho do conteúdo.
+Linha 277 | Código:   background-color: #09090b;
+          Explicação: Tom ainda mais escuro para diferenciar o cabeçalho do card.
+Linha 278 | Código:   font-size: 0.68rem;
+          Explicação: Tamanho reduzido estilo etiqueta técnica.
+Linha 279 | Código:   letter-spacing: 1.5px;
+          Explicação: Espaçamento entre letras da etiqueta.
+Linha 280 | Código:   color: var(--texto-suave);
+          Explicação: Aplica cor cinza discreta.
+Linha 281 | Código:   text-transform: uppercase;
+          Explicação: Transforma todo o texto em letras maiúsculas.
+Linha 282 | Código: }
+          Explicação: Fecha o bloco de regras CSS anterior.
+Linha 283 | Código: 
+          Explicação: Linha em branco para separar blocos de estilos CSS.
+Linha 284 | Código: .card-integrante-ponto {
+          Explicação: Estiliza o quadrado vermelho decorativo no canto do card.
+Linha 285 | Código:   width: 6px;
+          Explicação: Largura de 6px.
+Linha 286 | Código:   height: 6px;
+          Explicação: Altura de 6px.
+Linha 287 | Código:   background-color: var(--vermelho);
+          Explicação: Preenche com o vermelho padrão do site.
+Linha 288 | Código:   display: inline-block;
+          Explicação: Permite aplicar borda inferior ajustada ao texto.
+Linha 289 | Código: }
+          Explicação: Fecha o bloco de regras CSS anterior.
+Linha 290 | Código: 
+          Explicação: Linha em branco para separar blocos de estilos CSS.
+Linha 291 | Código: .card-integrante-identidade {
+          Explicação: Estiliza a área do nome e arroba do integrante.
+Linha 292 | Código:   padding: 14px 12px 12px 12px;
+          Explicação: Espaçamento interno do bloco de identificação.
+Linha 293 | Código:   border-bottom: 1px solid var(--linha);
+          Explicação: Adiciona uma linha fina separando o cabeçalho do conteúdo.
+Linha 294 | Código: }
+          Explicação: Fecha o bloco de regras CSS anterior.
+Linha 295 | Código: 
+          Explicação: Linha em branco para separar blocos de estilos CSS.
+Linha 296 | Código: .card-integrante-nome {
+          Explicação: Estiliza o nome principal do integrante.
+Linha 297 | Código:   display: block;
+          Explicação: Remove o espaço inferior padrão de imagens inline.
+Linha 298 | Código:   font-size: 0.98rem;
+          Explicação: Destaca o nome do artista.
+Linha 299 | Código:   font-weight: 700;
+          Explicação: Aplica negrito ao título principal.
+Linha 300 | Código:   color: var(--texto);
+          Explicação: Aplica a cor clara padrão de texto definida na variável --texto.
+Linha 301 | Código:   letter-spacing: 0.6px;
+          Explicação: Leve espaçamento entre letras.
+Linha 302 | Código: }
+          Explicação: Fecha o bloco de regras CSS anterior.
+Linha 303 | Código: 
+          Explicação: Linha em branco para separar blocos de estilos CSS.
+Linha 304 | Código: .card-integrante-arroba {
+          Explicação: Estiliza o @handle abaixo do nome do integrante.
+Linha 305 | Código:   display: block;
+          Explicação: Remove o espaço inferior padrão de imagens inline.
+Linha 306 | Código:   margin-top: 2px;
+          Explicação: Pequena distância abaixo do nome.
+Linha 307 | Código:   font-size: 0.72rem;
+          Explicação: Tamanho do nome da plataforma.
+Linha 308 | Código:   color: var(--texto-suave);
+          Explicação: Aplica cor cinza discreta.
+Linha 309 | Código: }
+          Explicação: Fecha o bloco de regras CSS anterior.
+Linha 310 | Código: 
+          Explicação: Linha em branco para separar blocos de estilos CSS.
+Linha 311 | Código: .card-integrante-acoes {
+          Explicação: Estiliza o contêiner dos botões YouTube e Spotify dentro do card.
+Linha 312 | Código:   padding: 10px 12px 12px 12px;
+          Explicação: Respiro interno ao redor dos botões.
+Linha 313 | Código:   display: flex;
+          Explicação: Transforma o body em contêiner flexível para manter o rodapé sempre na base.
+Linha 314 | Código:   flex-direction: column;
+          Explicação: Organiza cabeçalho, conteúdo principal e rodapé em coluna vertical.
+Linha 315 | Código:   gap: 8px;
+          Explicação: Espaço vertical de 8px entre o botão do YouTube e o do Spotify.
+Linha 316 | Código: }
+          Explicação: Fecha o bloco de regras CSS anterior.
+Linha 317 | Código: 
+          Explicação: Linha em branco para separar blocos de estilos CSS.
+Linha 318 | Código: .btn-plataforma {
+          Explicação: Estiliza cada botão de plataforma (YouTube / Spotify) dentro do card.
+Linha 319 | Código:   display: flex;
+          Explicação: Transforma o body em contêiner flexível para manter o rodapé sempre na base.
+Linha 320 | Código:   align-items: center;
+          Explicação: Centraliza verticalmente o texto do botão.
+Linha 321 | Código:   justify-content: space-between;
+          Explicação: Coloca o código à esquerda e o ponto vermelho à direita.
+Linha 322 | Código:   gap: 8px;
+          Explicação: Espaço vertical de 8px entre o botão do YouTube e o do Spotify.
+Linha 323 | Código:   padding: 8px 10px;
+          Explicação: Espaçamento interno do botão de plataforma.
+Linha 324 | Código:   background-color: #08080a;
+          Explicação: Fundo preto fosco para contrastar com o card.
+Linha 325 | Código:   border: 1px solid #24242c;
+          Explicação: Borda sutil ao redor do botão.
+Linha 326 | Código:   font-size: 0.74rem;
+          Explicação: Tamanho base do texto do botão.
+Linha 327 | Código:   transition: border-color 0.18s ease, background-color 0.18s ease, color 0.18s ease;
+          Explicação: Define transições suaves para mudanças de cor, borda, sombra ou posição.
+Linha 328 | Código: }
+          Explicação: Fecha o bloco de regras CSS anterior.
+Linha 329 | Código: 
+          Explicação: Linha em branco para separar blocos de estilos CSS.
+Linha 330 | Código: .btn-plataforma-esq {
+          Explicação: Alinha o ícone SVG e os textos à esquerda do botão.
+Linha 331 | Código:   display: flex;
+          Explicação: Transforma o body em contêiner flexível para manter o rodapé sempre na base.
+Linha 332 | Código:   align-items: center;
+          Explicação: Centraliza verticalmente o texto do botão.
+Linha 333 | Código:   gap: 8px;
+          Explicação: Espaço vertical de 8px entre o botão do YouTube e o do Spotify.
+Linha 334 | Código:   min-width: 0;
+          Explicação: Permite ajuste flexível sem estourar a largura do card.
+Linha 335 | Código: }
+          Explicação: Fecha o bloco de regras CSS anterior.
+Linha 336 | Código: 
+          Explicação: Linha em branco para separar blocos de estilos CSS.
+Linha 337 | Código: .btn-plataforma-icone {
+          Explicação: Define dimensões e cor do ícone SVG (YouTube ou Spotify).
+Linha 338 | Código:   width: 14px;
+          Explicação: Largura do ícone em 14px.
+Linha 339 | Código:   height: 14px;
+          Explicação: Altura do ícone em 14px.
+Linha 340 | Código:   flex-shrink: 0;
+          Explicação: Impede que o ícone seja esmagado em telas menores.
+Linha 341 | Código:   color: var(--texto-suave);
+          Explicação: Aplica cor cinza discreta.
+Linha 342 | Código:   transition: color 0.18s ease;
+          Explicação: Define transições suaves para mudanças de cor, borda, sombra ou posição.
+Linha 343 | Código: }
+          Explicação: Fecha o bloco de regras CSS anterior.
+Linha 344 | Código: 
+          Explicação: Linha em branco para separar blocos de estilos CSS.
+Linha 345 | Código: .btn-plataforma-info {
+          Explicação: Organiza o nome da plataforma e o subtítulo em coluna.
+Linha 346 | Código:   display: flex;
+          Explicação: Transforma o body em contêiner flexível para manter o rodapé sempre na base.
+Linha 347 | Código:   flex-direction: column;
+          Explicação: Organiza cabeçalho, conteúdo principal e rodapé em coluna vertical.
+Linha 348 | Código:   line-height: 1.2;
+          Explicação: Compacta a altura de linha entre título e subtítulo.
+Linha 349 | Código: }
+          Explicação: Fecha o bloco de regras CSS anterior.
+Linha 350 | Código: 
+          Explicação: Linha em branco para separar blocos de estilos CSS.
+Linha 351 | Código: .btn-plataforma-nome {
+          Explicação: Estiliza o texto 'YOUTUBE' ou 'SPOTIFY'.
+Linha 352 | Código:   font-weight: 700;
+          Explicação: Aplica negrito ao título principal.
+Linha 353 | Código:   color: var(--texto);
+          Explicação: Aplica a cor clara padrão de texto definida na variável --texto.
+Linha 354 | Código:   text-transform: uppercase;
+          Explicação: Transforma todo o texto em letras maiúsculas.
+Linha 355 | Código:   letter-spacing: 0.8px;
+          Explicação: Espaçamento entre letras.
+Linha 356 | Código:   font-size: 0.72rem;
+          Explicação: Tamanho do nome da plataforma.
+Linha 357 | Código: }
+          Explicação: Fecha o bloco de regras CSS anterior.
+Linha 358 | Código: 
+          Explicação: Linha em branco para separar blocos de estilos CSS.
+Linha 359 | Código: .btn-plataforma-sub {
+          Explicação: Estiliza o texto 'Canal oficial' ou 'Perfil de artista'.
+Linha 360 | Código:   font-size: 0.65rem;
+          Explicação: Tamanho compacto para a descrição.
+Linha 361 | Código:   color: var(--texto-suave);
+          Explicação: Aplica cor cinza discreta.
+Linha 362 | Código: }
+          Explicação: Fecha o bloco de regras CSS anterior.
+Linha 363 | Código: 
+          Explicação: Linha em branco para separar blocos de estilos CSS.
+Linha 364 | Código: .btn-plataforma-seta {
+          Explicação: Estiliza a seta '↗' à direita do botão.
+Linha 365 | Código:   color: var(--texto-suave);
+          Explicação: Aplica cor cinza discreta.
+Linha 366 | Código:   font-weight: 700;
+          Explicação: Aplica negrito ao título principal.
+Linha 367 | Código:   transition: transform 0.18s ease, color 0.18s ease;
+          Explicação: Define transições suaves para mudanças de cor, borda, sombra ou posição.
+Linha 368 | Código: }
+          Explicação: Fecha o bloco de regras CSS anterior.
+Linha 369 | Código: 
+          Explicação: Linha em branco para separar blocos de estilos CSS.
+Linha 370 | Código: .btn-plataforma.yt:hover {
+          Explicação: Destaca o botão do YouTube em vermelho ao passar o mouse.
+Linha 371 | Código:   border-color: var(--vermelho);
+          Explicação: Destaca a borda com o vermelho característico do site.
+Linha 372 | Código:   background-color: rgba(156, 31, 34, 0.14);
+          Explicação: Fundo vermelho translúcido no hover do YouTube.
+Linha 373 | Código: }
+          Explicação: Fecha o bloco de regras CSS anterior.
+Linha 374 | Código: 
+          Explicação: Linha em branco para separar blocos de estilos CSS.
+Linha 375 | Código: .btn-plataforma.yt:hover .btn-plataforma-icone,
+          Explicação: Regra/seletor de estilização CSS: .btn-plataforma.yt:hover .btn-plataforma-icone,
+Linha 376 | Código: .btn-plataforma.yt:hover .btn-plataforma-seta {
+          Explicação: Regra/seletor de estilização CSS: .btn-plataforma.yt:hover .btn-plataforma-seta {
+Linha 377 | Código:   color: #ffffff;
+          Explicação: Ilumina o texto para branco puro no hover ou estado ativo.
+Linha 378 | Código: }
+          Explicação: Fecha o bloco de regras CSS anterior.
+Linha 379 | Código: 
+          Explicação: Linha em branco para separar blocos de estilos CSS.
+Linha 380 | Código: .btn-plataforma.sp:hover {
+          Explicação: Destaca o botão do Spotify em contraste claro ao passar o mouse.
+Linha 381 | Código:   border-color: #dad7d0;
+          Explicação: Borda clara no hover do Spotify.
+Linha 382 | Código:   background-color: rgba(218, 215, 208, 0.08);
+          Explicação: Fundo claro sutil no hover do Spotify.
+Linha 383 | Código: }
+          Explicação: Fecha o bloco de regras CSS anterior.
+Linha 384 | Código: 
+          Explicação: Linha em branco para separar blocos de estilos CSS.
+Linha 385 | Código: .btn-plataforma.sp:hover .btn-plataforma-icone,
+          Explicação: Regra/seletor de estilização CSS: .btn-plataforma.sp:hover .btn-plataforma-icone,
+Linha 386 | Código: .btn-plataforma.sp:hover .btn-plataforma-seta {
+          Explicação: Regra/seletor de estilização CSS: .btn-plataforma.sp:hover .btn-plataforma-seta {
+Linha 387 | Código:   color: #ffffff;
+          Explicação: Ilumina o texto para branco puro no hover ou estado ativo.
+Linha 388 | Código: }
+          Explicação: Fecha o bloco de regras CSS anterior.
+Linha 389 | Código: 
+          Explicação: Linha em branco para separar blocos de estilos CSS.
+Linha 390 | Código: .btn-plataforma:hover .btn-plataforma-seta {
+          Explicação: Anima a seta '↗' ao passar o mouse sobre o botão.
+Linha 391 | Código:   transform: translate(2px, -2px);
+          Explicação: Move a seta diagonalmente para cima e para a direita.
+Linha 392 | Código: }
+          Explicação: Fecha o bloco de regras CSS anterior.
+Linha 393 | Código: 
+          Explicação: Linha em branco para separar blocos de estilos CSS.
+Linha 394 | Código: /* ==========================================================================
+          Explicação: Regra/seletor de estilização CSS: /* ==========================================================================
+Linha 395 | Código:    POLAROIDS (Início, Discografia e Fotos)
+          Explicação: Regra/seletor de estilização CSS: POLAROIDS (Início, Discografia e Fotos)
+Linha 396 | Código:    ========================================================================== */
+          Explicação: Linha decorativa dentro do comentário de seção CSS.
+Linha 397 | Código: .grade-polaroid {
+          Explicação: Regra/seletor de estilização CSS: .grade-polaroid {
+Linha 398 | Código:   display: grid;
+          Explicação: Ativa o layout CSS Grid.
+Linha 399 | Código:   grid-template-columns: repeat(2, 1fr);
+          Explicação: Define a estrutura de colunas da grade CSS (grid-template-columns: repeat(2, 1fr);).
+Linha 400 | Código:   gap: 32px 26px;
+          Explicação: Define o espaçamento entre elementos da grade ou flex (gap: 32px 26px;).
+Linha 401 | Código:   align-items: start;
+          Explicação: Regra/seletor de estilização CSS: align-items: start;
+Linha 402 | Código: }
+          Explicação: Fecha o bloco de regras CSS anterior.
+Linha 403 | Código: 
+          Explicação: Linha em branco para separar blocos de estilos CSS.
+Linha 404 | Código: .polaroid {
+          Explicação: Regra/seletor de estilização CSS: .polaroid {
+Linha 405 | Código:   background-color: var(--polaroid-papel);
+          Explicação: Configura a cor ou preenchimento de fundo (background-color: var(--polaroid-papel);).
+Linha 406 | Código:   color: var(--polaroid-tinta);
+          Explicação: Define a cor do texto (color: var(--polaroid-tinta);).
+Linha 407 | Código:   padding: 12px 12px 18px 12px;
+          Explicação: Define o espaçamento interno (padding: 12px 12px 18px 12px;).
+Linha 408 | Código:   box-shadow: 0 10px 26px rgba(0, 0, 0, 0.75);
+          Explicação: Adiciona sombra projetada ao elemento (box-shadow: 0 10px 26px rgba(0, 0, 0, 0.75);).
+Linha 409 | Código:   transition: transform 0.2s ease;
+          Explicação: Define transições suaves para mudanças de cor, borda, sombra ou posição.
+Linha 410 | Código: }
+          Explicação: Fecha o bloco de regras CSS anterior.
+Linha 411 | Código: 
+          Explicação: Linha em branco para separar blocos de estilos CSS.
+Linha 412 | Código: .polaroid:nth-child(odd) {
+          Explicação: Regra/seletor de estilização CSS: .polaroid:nth-child(odd) {
+Linha 413 | Código:   transform: rotate(-1.2deg);
+          Explicação: Aplica transformação geométrica de rotação, escala ou deslocamento (transform: rotate(-1.2deg);).
+Linha 414 | Código: }
+          Explicação: Fecha o bloco de regras CSS anterior.
+Linha 415 | Código: 
+          Explicação: Linha em branco para separar blocos de estilos CSS.
+Linha 416 | Código: .polaroid:nth-child(even) {
+          Explicação: Regra/seletor de estilização CSS: .polaroid:nth-child(even) {
+Linha 417 | Código:   transform: rotate(1.1deg);
+          Explicação: Aplica transformação geométrica de rotação, escala ou deslocamento (transform: rotate(1.1deg);).
+Linha 418 | Código: }
+          Explicação: Fecha o bloco de regras CSS anterior.
+Linha 419 | Código: 
+          Explicação: Linha em branco para separar blocos de estilos CSS.
+Linha 420 | Código: .polaroid:hover {
+          Explicação: Regra/seletor de estilização CSS: .polaroid:hover {
+Linha 421 | Código:   transform: rotate(0deg) scale(1.015);
+          Explicação: Aplica transformação geométrica de rotação, escala ou deslocamento (transform: rotate(0deg) scale(1.015);).
+Linha 422 | Código: }
+          Explicação: Fecha o bloco de regras CSS anterior.
+Linha 423 | Código: 
+          Explicação: Linha em branco para separar blocos de estilos CSS.
+Linha 424 | Código: .polaroid-unica {
+          Explicação: Regra/seletor de estilização CSS: .polaroid-unica {
+Linha 425 | Código:   max-width: 340px;
+          Explicação: Limita a largura máxima (max-width: 340px;).
+Linha 426 | Código:   width: 100%;
+          Explicação: Ocupa toda a largura disponível até o limite máximo.
+Linha 427 | Código:   margin: 0 auto;
+          Explicação: Centraliza o contêiner horizontalmente na tela.
+Linha 428 | Código:   transform: rotate(-0.6deg);
+          Explicação: Aplica transformação geométrica de rotação, escala ou deslocamento (transform: rotate(-0.6deg);).
+Linha 429 | Código: }
+          Explicação: Fecha o bloco de regras CSS anterior.
+Linha 430 | Código: 
+          Explicação: Linha em branco para separar blocos de estilos CSS.
+Linha 431 | Código: .polaroid-unica:hover {
+          Explicação: Regra/seletor de estilização CSS: .polaroid-unica:hover {
+Linha 432 | Código:   transform: rotate(0deg);
+          Explicação: Aplica transformação geométrica de rotação, escala ou deslocamento (transform: rotate(0deg);).
+Linha 433 | Código: }
+          Explicação: Fecha o bloco de regras CSS anterior.
+Linha 434 | Código: 
+          Explicação: Linha em branco para separar blocos de estilos CSS.
+Linha 435 | Código: /* Polaroid em tamanho de tela na página inicial */
+          Explicação: Comentário de documentação CSS: Polaroid em tamanho de tela na página inicial.
+Linha 436 | Código: .polaroid-destaque {
+          Explicação: Regra/seletor de estilização CSS: .polaroid-destaque {
+Linha 437 | Código:   width: min(88vw, 54vh, 520px);
+          Explicação: Define a largura do elemento (width: min(88vw, 54vh, 520px);).
+Linha 438 | Código:   max-width: 100%;
+          Explicação: Impede que qualquer imagem ultrapasse a largura do seu contêiner.
+Linha 439 | Código:   margin: 0 auto;
+          Explicação: Centraliza o contêiner horizontalmente na tela.
+Linha 440 | Código:   padding: 15px 15px 22px 15px;
+          Explicação: Define o espaçamento interno (padding: 15px 15px 22px 15px;).
+Linha 441 | Código:   transform: rotate(-0.8deg);
+          Explicação: Aplica transformação geométrica de rotação, escala ou deslocamento (transform: rotate(-0.8deg);).
+Linha 442 | Código:   box-shadow: 0 18px 42px rgba(0, 0, 0, 0.9);
+          Explicação: Adiciona sombra projetada ao elemento (box-shadow: 0 18px 42px rgba(0, 0, 0, 0.9);).
+Linha 443 | Código: }
+          Explicação: Fecha o bloco de regras CSS anterior.
+Linha 444 | Código: 
+          Explicação: Linha em branco para separar blocos de estilos CSS.
+Linha 445 | Código: .polaroid-destaque:hover {
+          Explicação: Regra/seletor de estilização CSS: .polaroid-destaque:hover {
+Linha 446 | Código:   transform: rotate(0deg) scale(1.01);
+          Explicação: Aplica transformação geométrica de rotação, escala ou deslocamento (transform: rotate(0deg) scale(1.01);).
+Linha 447 | Código: }
+          Explicação: Fecha o bloco de regras CSS anterior.
+Linha 448 | Código: 
+          Explicação: Linha em branco para separar blocos de estilos CSS.
+Linha 449 | Código: .polaroid-destaque .polaroid-titulo {
+          Explicação: Regra/seletor de estilização CSS: .polaroid-destaque .polaroid-titulo {
+Linha 450 | Código:   font-size: 1.08rem;
+          Explicação: Define o tamanho da fonte (font-size: 1.08rem;).
+Linha 451 | Código: }
+          Explicação: Fecha o bloco de regras CSS anterior.
+Linha 452 | Código: 
+          Explicação: Linha em branco para separar blocos de estilos CSS.
+Linha 453 | Código: .polaroid-destaque .polaroid-sub {
+          Explicação: Regra/seletor de estilização CSS: .polaroid-destaque .polaroid-sub {
+Linha 454 | Código:   font-size: 0.84rem;
+          Explicação: Define o tamanho da fonte (font-size: 0.84rem;).
+Linha 455 | Código: }
+          Explicação: Fecha o bloco de regras CSS anterior.
+Linha 456 | Código: 
+          Explicação: Linha em branco para separar blocos de estilos CSS.
+Linha 457 | Código: .polaroid-destaque .polaroid-acoes {
+          Explicação: Regra/seletor de estilização CSS: .polaroid-destaque .polaroid-acoes {
+Linha 458 | Código:   margin-top: 12px;
+          Explicação: Define o espaçamento externo (margin-top: 12px;).
+Linha 459 | Código:   font-size: 0.8rem;
+          Explicação: Define o tamanho da fonte (font-size: 0.8rem;).
+Linha 460 | Código: }
+          Explicação: Fecha o bloco de regras CSS anterior.
+Linha 461 | Código: 
+          Explicação: Linha em branco para separar blocos de estilos CSS.
+Linha 462 | Código: .polaroid-foto {
+          Explicação: Regra/seletor de estilização CSS: .polaroid-foto {
+Linha 463 | Código:   display: block;
+          Explicação: Remove o espaço inferior padrão de imagens inline.
+Linha 464 | Código:   width: 100%;
+          Explicação: Ocupa toda a largura disponível até o limite máximo.
+Linha 465 | Código:   aspect-ratio: 1 / 1;
+          Explicação: Fixa a proporção largura/altura (aspect-ratio: 1 / 1;).
+Linha 466 | Código:   background-color: #111113;
+          Explicação: Configura a cor ou preenchimento de fundo (background-color: #111113;).
+Linha 467 | Código:   overflow: hidden;
+          Explicação: Regra/seletor de estilização CSS: overflow: hidden;
+Linha 468 | Código:   border: 1px solid rgba(0, 0, 0, 0.14);
+          Explicação: Configura a borda visual do elemento (border: 1px solid rgba(0, 0, 0, 0.14);).
+Linha 469 | Código: }
+          Explicação: Fecha o bloco de regras CSS anterior.
+Linha 470 | Código: 
+          Explicação: Linha em branco para separar blocos de estilos CSS.
+Linha 471 | Código: .polaroid-foto img {
+          Explicação: Regra/seletor de estilização CSS: .polaroid-foto img {
+Linha 472 | Código:   width: 100%;
+          Explicação: Ocupa toda a largura disponível até o limite máximo.
+Linha 473 | Código:   height: 100%;
+          Explicação: Define a altura do elemento (height: 100%;).
+Linha 474 | Código:   object-fit: cover;
+          Explicação: Faz a imagem preencher toda a moldura sem distorcer (object-fit: cover;).
+Linha 475 | Código: }
+          Explicação: Fecha o bloco de regras CSS anterior.
+Linha 476 | Código: 
+          Explicação: Linha em branco para separar blocos de estilos CSS.
+Linha 477 | Código: .polaroid-vazia {
+          Explicação: Regra/seletor de estilização CSS: .polaroid-vazia {
+Linha 478 | Código:   width: 100%;
+          Explicação: Ocupa toda a largura disponível até o limite máximo.
+Linha 479 | Código:   height: 100%;
+          Explicação: Define a altura do elemento (height: 100%;).
+Linha 480 | Código:   display: flex;
+          Explicação: Transforma o body em contêiner flexível para manter o rodapé sempre na base.
+Linha 481 | Código:   align-items: center;
+          Explicação: Centraliza verticalmente o texto do botão.
+Linha 482 | Código:   justify-content: center;
+          Explicação: Centraliza vertical e horizontalmente a Polaroid de lançamento.
+Linha 483 | Código:   background-color: #121215;
+          Explicação: Configura a cor ou preenchimento de fundo (background-color: #121215;).
+Linha 484 | Código:   color: #5c5a55;
+          Explicação: Define a cor do texto (color: #5c5a55;).
+Linha 485 | Código:   font-size: 0.8rem;
+          Explicação: Define o tamanho da fonte (font-size: 0.8rem;).
+Linha 486 | Código:   letter-spacing: 2px;
+          Explicação: Aplica espaçamento entre letras.
+Linha 487 | Código: }
+          Explicação: Fecha o bloco de regras CSS anterior.
+Linha 488 | Código: 
+          Explicação: Linha em branco para separar blocos de estilos CSS.
+Linha 489 | Código: .polaroid-legenda {
+          Explicação: Regra/seletor de estilização CSS: .polaroid-legenda {
+Linha 490 | Código:   padding-top: 12px;
+          Explicação: Regra/seletor de estilização CSS: padding-top: 12px;
+Linha 491 | Código:   display: flex;
+          Explicação: Transforma o body em contêiner flexível para manter o rodapé sempre na base.
+Linha 492 | Código:   flex-direction: column;
+          Explicação: Organiza cabeçalho, conteúdo principal e rodapé em coluna vertical.
+Linha 493 | Código:   gap: 4px;
+          Explicação: Define o espaçamento entre elementos da grade ou flex (gap: 4px;).
+Linha 494 | Código: }
+          Explicação: Fecha o bloco de regras CSS anterior.
+Linha 495 | Código: 
+          Explicação: Linha em branco para separar blocos de estilos CSS.
+Linha 496 | Código: .polaroid-titulo {
+          Explicação: Regra/seletor de estilização CSS: .polaroid-titulo {
+Linha 497 | Código:   font-size: 0.9rem;
+          Explicação: Define o tamanho da fonte (font-size: 0.9rem;).
+Linha 498 | Código:   font-weight: 700;
+          Explicação: Aplica negrito ao título principal.
+Linha 499 | Código:   color: var(--polaroid-tinta);
+          Explicação: Define a cor do texto (color: var(--polaroid-tinta);).
+Linha 500 | Código:   line-height: 1.25;
+          Explicação: Regra/seletor de estilização CSS: line-height: 1.25;
+Linha 501 | Código: }
+          Explicação: Fecha o bloco de regras CSS anterior.
+Linha 502 | Código: 
+          Explicação: Linha em branco para separar blocos de estilos CSS.
+Linha 503 | Código: .polaroid-sub {
+          Explicação: Regra/seletor de estilização CSS: .polaroid-sub {
+Linha 504 | Código:   font-size: 0.76rem;
+          Explicação: Define o tamanho compacto da letra nos botões.
+Linha 505 | Código:   color: var(--polaroid-sub);
+          Explicação: Define a cor do texto (color: var(--polaroid-sub);).
+Linha 506 | Código: }
+          Explicação: Fecha o bloco de regras CSS anterior.
+Linha 507 | Código: 
+          Explicação: Linha em branco para separar blocos de estilos CSS.
+Linha 508 | Código: .polaroid-acoes {
+          Explicação: Regra/seletor de estilização CSS: .polaroid-acoes {
+Linha 509 | Código:   margin-top: 8px;
+          Explicação: Define o espaçamento externo (margin-top: 8px;).
+Linha 510 | Código:   display: flex;
+          Explicação: Transforma o body em contêiner flexível para manter o rodapé sempre na base.
+Linha 511 | Código:   justify-content: space-between;
+          Explicação: Coloca o código à esquerda e o ponto vermelho à direita.
+Linha 512 | Código:   align-items: center;
+          Explicação: Centraliza verticalmente o texto do botão.
+Linha 513 | Código:   font-size: 0.74rem;
+          Explicação: Tamanho base do texto do botão.
+Linha 514 | Código:   font-weight: 700;
+          Explicação: Aplica negrito ao título principal.
+Linha 515 | Código:   text-transform: uppercase;
+          Explicação: Transforma todo o texto em letras maiúsculas.
+Linha 516 | Código:   letter-spacing: 0.8px;
+          Explicação: Espaçamento entre letras.
+Linha 517 | Código: }
+          Explicação: Fecha o bloco de regras CSS anterior.
+Linha 518 | Código: 
+          Explicação: Linha em branco para separar blocos de estilos CSS.
+Linha 519 | Código: .polaroid-acoes a {
+          Explicação: Regra/seletor de estilização CSS: .polaroid-acoes a {
+Linha 520 | Código:   color: var(--polaroid-tinta);
+          Explicação: Define a cor do texto (color: var(--polaroid-tinta);).
+Linha 521 | Código:   border-bottom: 1px solid var(--polaroid-tinta);
+          Explicação: Configura a borda visual do elemento (border-bottom: 1px solid var(--polaroid-tinta);).
+Linha 522 | Código: }
+          Explicação: Fecha o bloco de regras CSS anterior.
+Linha 523 | Código: 
+          Explicação: Linha em branco para separar blocos de estilos CSS.
+Linha 524 | Código: .polaroid-acoes a:hover {
+          Explicação: Regra/seletor de estilização CSS: .polaroid-acoes a:hover {
+Linha 525 | Código:   color: var(--vermelho);
+          Explicação: Define a cor do texto (color: var(--vermelho);).
+Linha 526 | Código:   border-bottom-color: var(--vermelho);
+          Explicação: Configura a borda visual do elemento (border-bottom-color: var(--vermelho);).
+Linha 527 | Código: }
+          Explicação: Fecha o bloco de regras CSS anterior.
+Linha 528 | Código: 
+          Explicação: Linha em branco para separar blocos de estilos CSS.
+Linha 529 | Código: /* ==========================================================================
+          Explicação: Regra/seletor de estilização CSS: /* ==========================================================================
+Linha 530 | Código:    BOTÃO CAPA DE VINIL (Único botão para entrar no Spotify dentro do álbum)
+          Explicação: Regra/seletor de estilização CSS: BOTÃO CAPA DE VINIL (Único botão para entrar no Spotify dentro do álbum)
+Linha 531 | Código:    ========================================================================== */
+          Explicação: Linha decorativa dentro do comentário de seção CSS.
+Linha 532 | Código: .album-detalhe-wrap {
+          Explicação: Regra/seletor de estilização CSS: .album-detalhe-wrap {
+Linha 533 | Código:   display: flex;
+          Explicação: Transforma o body em contêiner flexível para manter o rodapé sempre na base.
+Linha 534 | Código:   flex-direction: column;
+          Explicação: Organiza cabeçalho, conteúdo principal e rodapé em coluna vertical.
+Linha 535 | Código:   align-items: center;
+          Explicação: Centraliza verticalmente o texto do botão.
+Linha 536 | Código:   gap: 32px;
+          Explicação: Define o espaçamento entre elementos da grade ou flex (gap: 32px;).
+Linha 537 | Código: }
+          Explicação: Fecha o bloco de regras CSS anterior.
+Linha 538 | Código: 
+          Explicação: Linha em branco para separar blocos de estilos CSS.
+Linha 539 | Código: .vinil-btn {
+          Explicação: Regra/seletor de estilização CSS: .vinil-btn {
+Linha 540 | Código:   display: inline-flex;
+          Explicação: Permite alinhamento preciso do texto dentro do botão.
+Linha 541 | Código:   flex-direction: column;
+          Explicação: Organiza cabeçalho, conteúdo principal e rodapé em coluna vertical.
+Linha 542 | Código:   align-items: center;
+          Explicação: Centraliza verticalmente o texto do botão.
+Linha 543 | Código:   gap: 12px;
+          Explicação: Define o espaçamento entre elementos da grade ou flex (gap: 12px;).
+Linha 544 | Código:   cursor: pointer;
+          Explicação: Regra/seletor de estilização CSS: cursor: pointer;
+Linha 545 | Código:   text-align: center;
+          Explicação: Centraliza o texto e elementos dentro do cabeçalho.
+Linha 546 | Código: }
+          Explicação: Fecha o bloco de regras CSS anterior.
+Linha 547 | Código: 
+          Explicação: Linha em branco para separar blocos de estilos CSS.
+Linha 548 | Código: .vinil-conjunto {
+          Explicação: Regra/seletor de estilização CSS: .vinil-conjunto {
+Linha 549 | Código:   position: relative;
+          Explicação: Estabelece contexto de posicionamento relativo para camadas internas.
+Linha 550 | Código:   width: 170px;
+          Explicação: Define a largura do elemento (width: 170px;).
+Linha 551 | Código:   height: 170px;
+          Explicação: Define a altura do elemento (height: 170px;).
+Linha 552 | Código:   margin-right: 54px;
+          Explicação: Define o espaçamento externo (margin-right: 54px;).
+Linha 553 | Código: }
+          Explicação: Fecha o bloco de regras CSS anterior.
+Linha 554 | Código: 
+          Explicação: Linha em branco para separar blocos de estilos CSS.
+Linha 555 | Código: .vinil-capa {
+          Explicação: Regra/seletor de estilização CSS: .vinil-capa {
+Linha 556 | Código:   position: relative;
+          Explicação: Estabelece contexto de posicionamento relativo para camadas internas.
+Linha 557 | Código:   z-index: 2;
+          Explicação: Regra/seletor de estilização CSS: z-index: 2;
+Linha 558 | Código:   width: 170px;
+          Explicação: Define a largura do elemento (width: 170px;).
+Linha 559 | Código:   height: 170px;
+          Explicação: Define a altura do elemento (height: 170px;).
+Linha 560 | Código:   background-color: #111114;
+          Explicação: Configura a cor ou preenchimento de fundo (background-color: #111114;).
+Linha 561 | Código:   border: 1px solid #303038;
+          Explicação: Configura a borda visual do elemento (border: 1px solid #303038;).
+Linha 562 | Código:   box-shadow: 4px 10px 22px rgba(0, 0, 0, 0.85), inset 0 0 0 1px rgba(255, 255, 255, 0.06);
+          Explicação: Adiciona sombra projetada ao elemento (box-shadow: 4px 10px 22px rgba(0, 0, 0, 0.85), inset 0 0 0 1px rgba(255, 255, 255, 0.06);).
+Linha 563 | Código:   overflow: hidden;
+          Explicação: Regra/seletor de estilização CSS: overflow: hidden;
+Linha 564 | Código:   transition: transform 0.28s ease;
+          Explicação: Define transições suaves para mudanças de cor, borda, sombra ou posição.
+Linha 565 | Código: }
+          Explicação: Fecha o bloco de regras CSS anterior.
+Linha 566 | Código: 
+          Explicação: Linha em branco para separar blocos de estilos CSS.
+Linha 567 | Código: .vinil-capa img {
+          Explicação: Regra/seletor de estilização CSS: .vinil-capa img {
+Linha 568 | Código:   width: 100%;
+          Explicação: Ocupa toda a largura disponível até o limite máximo.
+Linha 569 | Código:   height: 100%;
+          Explicação: Define a altura do elemento (height: 100%;).
+Linha 570 | Código:   object-fit: cover;
+          Explicação: Faz a imagem preencher toda a moldura sem distorcer (object-fit: cover;).
+Linha 571 | Código:   filter: contrast(1.04) brightness(0.92);
+          Explicação: Regra/seletor de estilização CSS: filter: contrast(1.04) brightness(0.92);
+Linha 572 | Código: }
+          Explicação: Fecha o bloco de regras CSS anterior.
+Linha 573 | Código: 
+          Explicação: Linha em branco para separar blocos de estilos CSS.
+Linha 574 | Código: .vinil-capa::after {
+          Explicação: Regra/seletor de estilização CSS: .vinil-capa::after {
+Linha 575 | Código:   content: "";
+          Explicação: Necessário para renderizar o pseudo-elemento visual decorativo.
+Linha 576 | Código:   position: absolute;
+          Explicação: Regra/seletor de estilização CSS: position: absolute;
+Linha 577 | Código:   inset: 6px;
+          Explicação: Regra/seletor de estilização CSS: inset: 6px;
+Linha 578 | Código:   border-radius: 50%;
+          Explicação: Configura a borda visual do elemento (border-radius: 50%;).
+Linha 579 | Código:   border: 1px solid rgba(255, 255, 255, 0.09);
+          Explicação: Configura a borda visual do elemento (border: 1px solid rgba(255, 255, 255, 0.09);).
+Linha 580 | Código:   pointer-events: none;
+          Explicação: Garante que a camada decorativa nunca bloqueie cliques em botões ou links.
+Linha 581 | Código: }
+          Explicação: Fecha o bloco de regras CSS anterior.
+Linha 582 | Código: 
+          Explicação: Linha em branco para separar blocos de estilos CSS.
+Linha 583 | Código: .vinil-disco {
+          Explicação: Regra/seletor de estilização CSS: .vinil-disco {
+Linha 584 | Código:   position: absolute;
+          Explicação: Regra/seletor de estilização CSS: position: absolute;
+Linha 585 | Código:   top: 5px;
+          Explicação: Regra/seletor de estilização CSS: top: 5px;
+Linha 586 | Código:   left: 58px;
+          Explicação: Regra/seletor de estilização CSS: left: 58px;
+Linha 587 | Código:   z-index: 1;
+          Explicação: Coloca cabeçalho, conteúdo e rodapé na camada 1, acima do background animado.
+Linha 588 | Código:   width: 160px;
+          Explicação: Define a largura do elemento (width: 160px;).
+Linha 589 | Código:   height: 160px;
+          Explicação: Define a altura do elemento (height: 160px;).
+Linha 590 | Código:   border-radius: 50%;
+          Explicação: Configura a borda visual do elemento (border-radius: 50%;).
+Linha 591 | Código:   background:
+          Explicação: Configura a cor ou preenchimento de fundo (background:).
+Linha 592 | Código:     radial-gradient(circle,
+          Explicação: Camada de gradiente radial difuso em cinza-carvão translúcido para formar a nuvem suave.
+Linha 593 | Código:       #0a0a0c 0 6px,
+          Explicação: Regra/seletor de estilização CSS: #0a0a0c 0 6px,
+Linha 594 | Código:       var(--vermelho) 7px 26px,
+          Explicação: Regra/seletor de estilização CSS: var(--vermelho) 7px 26px,
+Linha 595 | Código:       #1b1b20 27px 28px,
+          Explicação: Regra/seletor de estilização CSS: #1b1b20 27px 28px,
+Linha 596 | Código:       #09090b 29px 36px,
+          Explicação: Regra/seletor de estilização CSS: #09090b 29px 36px,
+Linha 597 | Código:       #15151a 37px 38px,
+          Explicação: Regra/seletor de estilização CSS: #15151a 37px 38px,
+Linha 598 | Código:       #08080a 39px 48px,
+          Explicação: Regra/seletor de estilização CSS: #08080a 39px 48px,
+Linha 599 | Código:       #15151a 49px 50px,
+          Explicação: Regra/seletor de estilização CSS: #15151a 49px 50px,
+Linha 600 | Código:       #08080a 51px 60px,
+          Explicação: Regra/seletor de estilização CSS: #08080a 51px 60px,
+Linha 601 | Código:       #15151a 61px 62px,
+          Explicação: Regra/seletor de estilização CSS: #15151a 61px 62px,
+Linha 602 | Código:       #08080a 63px 74px,
+          Explicação: Regra/seletor de estilização CSS: #08080a 63px 74px,
+Linha 603 | Código:       #222228 75px 80px
+          Explicação: Regra/seletor de estilização CSS: #222228 75px 80px
+Linha 604 | Código:     );
+          Explicação: Regra/seletor de estilização CSS: );
+Linha 605 | Código:   border: 1px solid #26262e;
+          Explicação: Configura a borda visual do elemento (border: 1px solid #26262e;).
+Linha 606 | Código:   box-shadow: 0 8px 20px rgba(0, 0, 0, 0.8);
+          Explicação: Adiciona sombra projetada ao elemento (box-shadow: 0 8px 20px rgba(0, 0, 0, 0.8);).
+Linha 607 | Código:   transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+          Explicação: Define transições suaves para mudanças de cor, borda, sombra ou posição.
+Linha 608 | Código: }
+          Explicação: Fecha o bloco de regras CSS anterior.
+Linha 609 | Código: 
+          Explicação: Linha em branco para separar blocos de estilos CSS.
+Linha 610 | Código: .vinil-btn:hover .vinil-disco {
+          Explicação: Regra/seletor de estilização CSS: .vinil-btn:hover .vinil-disco {
+Linha 611 | Código:   transform: translateX(26px) rotate(42deg);
+          Explicação: Aplica transformação geométrica de rotação, escala ou deslocamento (transform: translateX(26px) rotate(42deg);).
+Linha 612 | Código: }
+          Explicação: Fecha o bloco de regras CSS anterior.
+Linha 613 | Código: 
+          Explicação: Linha em branco para separar blocos de estilos CSS.
+Linha 614 | Código: .vinil-btn:hover .vinil-capa {
+          Explicação: Regra/seletor de estilização CSS: .vinil-btn:hover .vinil-capa {
+Linha 615 | Código:   transform: translateX(-4px);
+          Explicação: Aplica transformação geométrica de rotação, escala ou deslocamento (transform: translateX(-4px);).
+Linha 616 | Código:   border-color: var(--vermelho);
+          Explicação: Destaca a borda com o vermelho característico do site.
+Linha 617 | Código: }
+          Explicação: Fecha o bloco de regras CSS anterior.
+Linha 618 | Código: 
+          Explicação: Linha em branco para separar blocos de estilos CSS.
+Linha 619 | Código: .vinil-legenda {
+          Explicação: Regra/seletor de estilização CSS: .vinil-legenda {
+Linha 620 | Código:   font-size: 0.78rem;
+          Explicação: Define tamanho menor para o subtítulo.
+Linha 621 | Código:   font-weight: 700;
+          Explicação: Aplica negrito ao título principal.
+Linha 622 | Código:   letter-spacing: 1.4px;
+          Explicação: Aumenta o espaçamento entre caracteres nos botões.
+Linha 623 | Código:   text-transform: uppercase;
+          Explicação: Transforma todo o texto em letras maiúsculas.
+Linha 624 | Código:   color: var(--texto);
+          Explicação: Aplica a cor clara padrão de texto definida na variável --texto.
+Linha 625 | Código:   border-bottom: 1px solid var(--vermelho);
+          Explicação: Adiciona linha vermelha sob o link.
+Linha 626 | Código:   padding-bottom: 2px;
+          Explicação: Regra/seletor de estilização CSS: padding-bottom: 2px;
+Linha 627 | Código: }
+          Explicação: Fecha o bloco de regras CSS anterior.
+Linha 628 | Código: 
+          Explicação: Linha em branco para separar blocos de estilos CSS.
+Linha 629 | Código: .vinil-btn:hover .vinil-legenda {
+          Explicação: Regra/seletor de estilização CSS: .vinil-btn:hover .vinil-legenda {
+Linha 630 | Código:   color: #ffffff;
+          Explicação: Ilumina o texto para branco puro no hover ou estado ativo.
+Linha 631 | Código:   border-bottom-color: #ffffff;
+          Explicação: Muda a linha inferior para branco puro no hover.
+Linha 632 | Código: }
+          Explicação: Fecha o bloco de regras CSS anterior.
+Linha 633 | Código: 
+          Explicação: Linha em branco para separar blocos de estilos CSS.
+Linha 634 | Código: /* ==========================================================================
+          Explicação: Regra/seletor de estilização CSS: /* ==========================================================================
+Linha 635 | Código:    CLIPES (Thumbnail garantida + player sem Erro 153)
+          Explicação: Regra/seletor de estilização CSS: CLIPES (Thumbnail garantida + player sem Erro 153)
+Linha 636 | Código:    ========================================================================== */
+          Explicação: Linha decorativa dentro do comentário de seção CSS.
+Linha 637 | Código: .lista-clipes {
+          Explicação: Regra/seletor de estilização CSS: .lista-clipes {
+Linha 638 | Código:   display: flex;
+          Explicação: Transforma o body em contêiner flexível para manter o rodapé sempre na base.
+Linha 639 | Código:   flex-direction: column;
+          Explicação: Organiza cabeçalho, conteúdo principal e rodapé em coluna vertical.
+Linha 640 | Código:   gap: 34px;
+          Explicação: Define o espaçamento entre elementos da grade ou flex (gap: 34px;).
+Linha 641 | Código:   margin-bottom: 48px;
+          Explicação: Define o espaçamento externo (margin-bottom: 48px;).
+Linha 642 | Código: }
+          Explicação: Fecha o bloco de regras CSS anterior.
+Linha 643 | Código: 
+          Explicação: Linha em branco para separar blocos de estilos CSS.
+Linha 644 | Código: .clipe-item {
+          Explicação: Regra/seletor de estilização CSS: .clipe-item {
+Linha 645 | Código:   border-bottom: 1px solid var(--linha);
+          Explicação: Adiciona uma linha fina separando o cabeçalho do conteúdo.
+Linha 646 | Código:   padding-bottom: 26px;
+          Explicação: Regra/seletor de estilização CSS: padding-bottom: 26px;
+Linha 647 | Código: }
+          Explicação: Fecha o bloco de regras CSS anterior.
+Linha 648 | Código: 
+          Explicação: Linha em branco para separar blocos de estilos CSS.
+Linha 649 | Código: .clipe-topo {
+          Explicação: Regra/seletor de estilização CSS: .clipe-topo {
+Linha 650 | Código:   display: flex;
+          Explicação: Transforma o body em contêiner flexível para manter o rodapé sempre na base.
+Linha 651 | Código:   align-items: baseline;
+          Explicação: Regra/seletor de estilização CSS: align-items: baseline;
+Linha 652 | Código:   justify-content: space-between;
+          Explicação: Coloca o código à esquerda e o ponto vermelho à direita.
+Linha 653 | Código:   flex-wrap: wrap;
+          Explicação: Permite que os botões quebrem linha em telas muito estreitas.
+Linha 654 | Código:   gap: 10px;
+          Explicação: Define espaçamento uniforme de 10px entre cada botão.
+Linha 655 | Código:   margin-bottom: 10px;
+          Explicação: Define o espaçamento externo (margin-bottom: 10px;).
+Linha 656 | Código: }
+          Explicação: Fecha o bloco de regras CSS anterior.
+Linha 657 | Código: 
+          Explicação: Linha em branco para separar blocos de estilos CSS.
+Linha 658 | Código: .clipe-topo h2 {
+          Explicação: Regra/seletor de estilização CSS: .clipe-topo h2 {
+Linha 659 | Código:   font-size: 0.92rem;
+          Explicação: Define o tamanho da fonte (font-size: 0.92rem;).
+Linha 660 | Código:   font-weight: 700;
+          Explicação: Aplica negrito ao título principal.
+Linha 661 | Código: }
+          Explicação: Fecha o bloco de regras CSS anterior.
+Linha 662 | Código: 
+          Explicação: Linha em branco para separar blocos de estilos CSS.
+Linha 663 | Código: .video-box {
+          Explicação: Regra/seletor de estilização CSS: .video-box {
+Linha 664 | Código:   position: relative;
+          Explicação: Estabelece contexto de posicionamento relativo para camadas internas.
+Linha 665 | Código:   width: 100%;
+          Explicação: Ocupa toda a largura disponível até o limite máximo.
+Linha 666 | Código:   aspect-ratio: 16 / 9;
+          Explicação: Fixa a proporção largura/altura (aspect-ratio: 16 / 9;).
+Linha 667 | Código:   background-color: #0b0b0d;
+          Explicação: Configura a cor ou preenchimento de fundo (background-color: #0b0b0d;).
+Linha 668 | Código:   border: 1px solid #222228;
+          Explicação: Configura a borda visual do elemento (border: 1px solid #222228;).
+Linha 669 | Código:   overflow: hidden;
+          Explicação: Regra/seletor de estilização CSS: overflow: hidden;
+Linha 670 | Código:   cursor: pointer;
+          Explicação: Regra/seletor de estilização CSS: cursor: pointer;
+Linha 671 | Código: }
+          Explicação: Fecha o bloco de regras CSS anterior.
+Linha 672 | Código: 
+          Explicação: Linha em branco para separar blocos de estilos CSS.
+Linha 673 | Código: .video-thumb {
+          Explicação: Regra/seletor de estilização CSS: .video-thumb {
+Linha 674 | Código:   width: 100%;
+          Explicação: Ocupa toda a largura disponível até o limite máximo.
+Linha 675 | Código:   height: 100%;
+          Explicação: Define a altura do elemento (height: 100%;).
+Linha 676 | Código:   object-fit: cover;
+          Explicação: Faz a imagem preencher toda a moldura sem distorcer (object-fit: cover;).
+Linha 677 | Código:   filter: brightness(0.88);
+          Explicação: Regra/seletor de estilização CSS: filter: brightness(0.88);
+Linha 678 | Código:   transition: filter 0.2s ease, transform 0.2s ease;
+          Explicação: Define transições suaves para mudanças de cor, borda, sombra ou posição.
+Linha 679 | Código: }
+          Explicação: Fecha o bloco de regras CSS anterior.
+Linha 680 | Código: 
+          Explicação: Linha em branco para separar blocos de estilos CSS.
+Linha 681 | Código: .video-box:hover .video-thumb {
+          Explicação: Regra/seletor de estilização CSS: .video-box:hover .video-thumb {
+Linha 682 | Código:   filter: brightness(1);
+          Explicação: Regra/seletor de estilização CSS: filter: brightness(1);
+Linha 683 | Código:   transform: scale(1.01);
+          Explicação: Aplica transformação geométrica de rotação, escala ou deslocamento (transform: scale(1.01);).
+Linha 684 | Código: }
+          Explicação: Fecha o bloco de regras CSS anterior.
+Linha 685 | Código: 
+          Explicação: Linha em branco para separar blocos de estilos CSS.
+Linha 686 | Código: .video-play-btn {
+          Explicação: Regra/seletor de estilização CSS: .video-play-btn {
+Linha 687 | Código:   position: absolute;
+          Explicação: Regra/seletor de estilização CSS: position: absolute;
+Linha 688 | Código:   top: 50%;
+          Explicação: Regra/seletor de estilização CSS: top: 50%;
+Linha 689 | Código:   left: 50%;
+          Explicação: Regra/seletor de estilização CSS: left: 50%;
+Linha 690 | Código:   transform: translate(-50%, -50%);
+          Explicação: Aplica transformação geométrica de rotação, escala ou deslocamento (transform: translate(-50%, -50%);).
+Linha 691 | Código:   background-color: rgba(6, 6, 7, 0.86);
+          Explicação: Configura a cor ou preenchimento de fundo (background-color: rgba(6, 6, 7, 0.86);).
+Linha 692 | Código:   color: var(--texto);
+          Explicação: Aplica a cor clara padrão de texto definida na variável --texto.
+Linha 693 | Código:   border: 1px solid var(--texto);
+          Explicação: Configura a borda visual do elemento (border: 1px solid var(--texto);).
+Linha 694 | Código:   padding: 8px 16px;
+          Explicação: Define o espaçamento interno (padding: 8px 16px;).
+Linha 695 | Código:   font-family: var(--fonte-mono);
+          Explicação: Aplica a fonte Space Mono em todo o documento.
+Linha 696 | Código:   font-size: 0.78rem;
+          Explicação: Define tamanho menor para o subtítulo.
+Linha 697 | Código:   letter-spacing: 1.5px;
+          Explicação: Espaçamento entre letras da etiqueta.
+Linha 698 | Código:   text-transform: uppercase;
+          Explicação: Transforma todo o texto em letras maiúsculas.
+Linha 699 | Código:   pointer-events: none;
+          Explicação: Garante que a camada decorativa nunca bloqueie cliques em botões ou links.
+Linha 700 | Código: }
+          Explicação: Fecha o bloco de regras CSS anterior.
+Linha 701 | Código: 
+          Explicação: Linha em branco para separar blocos de estilos CSS.
+Linha 702 | Código: .video-box:hover .video-play-btn {
+          Explicação: Regra/seletor de estilização CSS: .video-box:hover .video-play-btn {
+Linha 703 | Código:   background-color: var(--vermelho);
+          Explicação: Preenche com o vermelho padrão do site.
+Linha 704 | Código:   border-color: var(--vermelho);
+          Explicação: Destaca a borda com o vermelho característico do site.
+Linha 705 | Código:   color: #ffffff;
+          Explicação: Ilumina o texto para branco puro no hover ou estado ativo.
+Linha 706 | Código: }
+          Explicação: Fecha o bloco de regras CSS anterior.
+Linha 707 | Código: 
+          Explicação: Linha em branco para separar blocos de estilos CSS.
+Linha 708 | Código: .video-box iframe {
+          Explicação: Regra/seletor de estilização CSS: .video-box iframe {
+Linha 709 | Código:   position: absolute;
+          Explicação: Regra/seletor de estilização CSS: position: absolute;
+Linha 710 | Código:   inset: 0;
+          Explicação: Faz o granulado cobrir 100% da área visível da janela.
+Linha 711 | Código:   width: 100%;
+          Explicação: Ocupa toda a largura disponível até o limite máximo.
+Linha 712 | Código:   height: 100%;
+          Explicação: Define a altura do elemento (height: 100%;).
+Linha 713 | Código:   border: 0;
+          Explicação: Configura a borda visual do elemento (border: 0;).
+Linha 714 | Código: }
+          Explicação: Fecha o bloco de regras CSS anterior.
+Linha 715 | Código: 
+          Explicação: Linha em branco para separar blocos de estilos CSS.
+Linha 716 | Código: /* Rodapé */
+          Explicação: Comentário de documentação CSS: Rodapé.
+Linha 717 | Código: .rodape {
+          Explicação: Regra/seletor de estilização CSS: .rodape {
+Linha 718 | Código:   border-top: 1px solid var(--linha);
+          Explicação: Linha divisória separando o lançamento da seção de integrantes.
+Linha 719 | Código:   padding: 22px 0;
+          Explicação: Define o espaçamento interno (padding: 22px 0;).
+Linha 720 | Código:   text-align: center;
+          Explicação: Centraliza o texto e elementos dentro do cabeçalho.
+Linha 721 | Código:   font-size: 0.76rem;
+          Explicação: Define o tamanho compacto da letra nos botões.
+Linha 722 | Código:   color: var(--texto-suave);
+          Explicação: Aplica cor cinza discreta.
+Linha 723 | Código:   letter-spacing: 2px;
+          Explicação: Aplica espaçamento entre letras.
+Linha 724 | Código:   text-transform: uppercase;
+          Explicação: Transforma todo o texto em letras maiúsculas.
+Linha 725 | Código: }
+          Explicação: Fecha o bloco de regras CSS anterior.
+Linha 726 | Código: 
+          Explicação: Linha em branco para separar blocos de estilos CSS.
+Linha 727 | Código: @media (max-width: 660px) {
+          Explicação: Regra responsiva que adapta o layout para telas menores (@media (max-width: 660px) {).
+Linha 728 | Código:   .grade-integrantes {
+          Explicação: Cria a grade de 3 colunas para os cards dos integrantes (ydades, BERNACHI, vini d yo).
+Linha 729 | Código:     grid-template-columns: 1fr;
+          Explicação: Define a estrutura de colunas da grade CSS (grid-template-columns: 1fr;).
+Linha 730 | Código:     max-width: 380px;
+          Explicação: Limita a largura máxima (max-width: 380px;).
+Linha 731 | Código:     margin: 0 auto;
+          Explicação: Centraliza o contêiner horizontalmente na tela.
+Linha 732 | Código:   }
+          Explicação: Fecha o bloco de regras CSS anterior.
+Linha 733 | Código: }
+          Explicação: Fecha o bloco de regras CSS anterior.
+Linha 734 | Código: 
+          Explicação: Linha em branco para separar blocos de estilos CSS.
+Linha 735 | Código: @media (max-width: 600px) {
+          Explicação: Regra responsiva que adapta o layout para telas menores (@media (max-width: 600px) {).
+Linha 736 | Código:   .grade-polaroid {
+          Explicação: Regra/seletor de estilização CSS: .grade-polaroid {
+Linha 737 | Código:     grid-template-columns: 1fr;
+          Explicação: Define a estrutura de colunas da grade CSS (grid-template-columns: 1fr;).
+Linha 738 | Código:     max-width: 340px;
+          Explicação: Limita a largura máxima (max-width: 340px;).
+Linha 739 | Código:     margin: 0 auto;
+          Explicação: Centraliza o contêiner horizontalmente na tela.
+Linha 740 | Código:   }
+          Explicação: Fecha o bloco de regras CSS anterior.
+Linha 741 | Código: 
+          Explicação: Linha em branco para separar blocos de estilos CSS.
+Linha 742 | Código:   .polaroid-destaque {
+          Explicação: Regra/seletor de estilização CSS: .polaroid-destaque {
+Linha 743 | Código:     width: min(90vw, 48vh, 380px);
+          Explicação: Define a largura do elemento (width: min(90vw, 48vh, 380px);).
+Linha 744 | Código:     padding: 12px 12px 18px 12px;
+          Explicação: Define o espaçamento interno (padding: 12px 12px 18px 12px;).
+Linha 745 | Código:   }
+          Explicação: Fecha o bloco de regras CSS anterior.
+Linha 746 | Código: 
+          Explicação: Linha em branco para separar blocos de estilos CSS.
+Linha 747 | Código:   .btn-area {
+          Explicação: Estiliza cada botão individual das áreas do site (Início, Discografia, Clipes, Fotos).
+Linha 748 | Código:     padding: 5px 10px;
+          Explicação: Define o espaçamento interno (padding: 5px 10px;).
+Linha 749 | Código:     font-size: 0.7rem;
+          Explicação: Define o tamanho da fonte (font-size: 0.7rem;).
+Linha 750 | Código:   }
+          Explicação: Fecha o bloco de regras CSS anterior.
+Linha 751 | Código: }
+          Explicação: Fecha o bloco de regras CSS anterior.
+
+================================================================================
+ARQUIVO: js/script.js (Total: 97 linhas)
+================================================================================
+Linha 001 | Código: /* Script - KidzWhocry */
+          Explicação: Comentário inicial identificando o arquivo JavaScript do projeto KidzWhocry.
+Linha 002 | Código: 
+          Explicação: Linha em branco para organização e legibilidade do JavaScript.
+Linha 003 | Código: const LISTA_ALBUNS = [
+          Explicação: Declara a lista constante com os dados de todos os álbuns da discografia.
+Linha 004 | Código:   {
+          Explicação: Abre um objeto de álbum ou bloco de código JavaScript.
+Linha 005 | Código:     id: "apenas-sentimentos",
+          Explicação: Identificador único usado na URL para o álbum 'Apenas Sentimentos'.
+Linha 006 | Código:     titulo: "Apenas Sentimentos",
+          Explicação: Título oficial do lançamento 'Apenas Sentimentos'.
+Linha 007 | Código:     artista: "ydades",
+          Explicação: Nome do artista responsável por 'Caixa postal (vol.1)'.
+Linha 008 | Código:     capa: "img/apenas-sentimentos.png",
+          Explicação: Caminho relativo da imagem da capa de 'Apenas Sentimentos'.
+Linha 009 | Código:     spotifyUrl: "https://open.spotify.com/intl-pt/album/5ev6xQE2DGVkDH5oyWCPQg?si=4DSxnz-URY-OlCftJ5z8KA"
+          Explicação: Link oficial do álbum 'Apenas Sentimentos' no Spotify.
+Linha 010 | Código:   },
+          Explicação: Fecha o objeto do álbum atual na lista.
+Linha 011 | Código:   {
+          Explicação: Abre um objeto de álbum ou bloco de código JavaScript.
+Linha 012 | Código:     id: "eu-sonhei-com-um-anjo",
+          Explicação: Identificador único usado na URL para 'Eu Sonhei Com Um Anjo.'.
+Linha 013 | Código:     titulo: "Eu Sonhei Com Um Anjo.",
+          Explicação: Título oficial do lançamento 'Eu Sonhei Com Um Anjo.'.
+Linha 014 | Código:     artista: "vini d yo",
+          Explicação: Nome do artista responsável por 'Eu Sonhei Com Um Anjo.'.
+Linha 015 | Código:     capa: "img/eu-sonhei-com-um-anjo.png",
+          Explicação: Caminho relativo da imagem da capa de 'Eu Sonhei Com Um Anjo.'.
+Linha 016 | Código:     spotifyUrl: "https://open.spotify.com/intl-pt/album/6tA1RfHviNaJu8abXbwarP?si=4YR0civvQoWueE9cjsN9-A"
+          Explicação: Link oficial do álbum 'Eu Sonhei Com Um Anjo.' no Spotify.
+Linha 017 | Código:   },
+          Explicação: Fecha o objeto do álbum atual na lista.
+Linha 018 | Código:   {
+          Explicação: Abre um objeto de álbum ou bloco de código JavaScript.
+Linha 019 | Código:     id: "necrosis",
+          Explicação: Identificador único usado na URL para 'necrosis'.
+Linha 020 | Código:     titulo: "necrosis",
+          Explicação: Título oficial do lançamento 'necrosis'.
+Linha 021 | Código:     artista: "BERNACHI",
+          Explicação: Nome do artista responsável por 'necrosis'.
+Linha 022 | Código:     capa: "img/necrosis.png",
+          Explicação: Caminho relativo da imagem da capa de 'necrosis'.
+Linha 023 | Código:     spotifyUrl: "https://open.spotify.com/intl-pt/album/3K7Eve5qu6shxQ83uTiWxP?si=u8RErkQETEKZQolOBJ4gMw"
+          Explicação: Link oficial do álbum 'necrosis' no Spotify.
+Linha 024 | Código:   },
+          Explicação: Fecha o objeto do álbum atual na lista.
+Linha 025 | Código:   {
+          Explicação: Abre um objeto de álbum ou bloco de código JavaScript.
+Linha 026 | Código:     id: "caixa-postal",
+          Explicação: Identificador único usado na URL para 'Caixa postal (vol.1)'.
+Linha 027 | Código:     titulo: "Caixa postal (vol.1)",
+          Explicação: Título oficial do lançamento 'Caixa postal (vol.1)'.
+Linha 028 | Código:     artista: "ydades",
+          Explicação: Nome do artista responsável por 'Caixa postal (vol.1)'.
+Linha 029 | Código:     capa: "img/caixa-postal.png",
+          Explicação: Caminho relativo da imagem da capa de 'Caixa postal (vol.1)'.
+Linha 030 | Código:     spotifyUrl: "https://open.spotify.com/intl-pt/album/2223YkFbdZNrzodL3Lhv6O?si=QIYnDFVtR1KnR_8v_iw5Ng"
+          Explicação: Link oficial do álbum 'Caixa postal (vol.1)' no Spotify.
+Linha 031 | Código:   }
+          Explicação: Fecha o bloco de código JavaScript.
+Linha 032 | Código: ];
+          Explicação: Encerra a lista (array) LISTA_ALBUNS.
+Linha 033 | Código: 
+          Explicação: Linha em branco para organização e legibilidade do JavaScript.
+Linha 034 | Código: function renderizarPaginaAlbum() {
+          Explicação: Declara a função que monta dinamicamente o conteúdo da página album.html.
+Linha 035 | Código:   const container = document.getElementById("album-detalhe");
+          Explicação: Busca o elemento HTML #album-detalhe onde o álbum será exibido.
+Linha 036 | Código:   if (!container) return;
+          Explicação: Interrompe a função caso não esteja na página album.html.
+Linha 037 | Código: 
+          Explicação: Linha em branco para organização e legibilidade do JavaScript.
+Linha 038 | Código:   const params = new URLSearchParams(window.location.search);
+          Explicação: Lê os parâmetros passados na URL (ex.: ?album=necrosis).
+Linha 039 | Código:   const albumId = params.get("album");
+          Explicação: Obtém o valor do parâmetro 'album' da URL.
+Linha 040 | Código:   const album = LISTA_ALBUNS.find((item) => item.id === albumId) || LISTA_ALBUNS[0];
+          Explicação: Procura o álbum correspondente na lista ou usa o mais recente como padrão.
+Linha 041 | Código: 
+          Explicação: Linha em branco para organização e legibilidade do JavaScript.
+Linha 042 | Código:   document.title = `${album.titulo} — KidzWhocry`;
+          Explicação: Atualiza o título da aba do navegador com o nome do álbum aberto.
+Linha 043 | Código: 
+          Explicação: Linha em branco para organização e legibilidade do JavaScript.
+Linha 044 | Código:   container.innerHTML = `
+          Explicação: Injeta a estrutura HTML da Polaroid e do botão de disco de vinil na página.
+Linha 045 | Código:     <div class="album-detalhe-wrap">
+          Explicação: Instrução HTML interna renderizada via JavaScript: <div class="album-detalhe-wrap">
+Linha 046 | Código:       <article class="polaroid polaroid-unica">
+          Explicação: Instrução HTML interna renderizada via JavaScript: <article class="polaroid polaroid-unica">
+Linha 047 | Código:         <div class="polaroid-foto">
+          Explicação: Instrução HTML interna renderizada via JavaScript: <div class="polaroid-foto">
+Linha 048 | Código:           <img src="${album.capa}" alt="${album.titulo}">
+          Explicação: Instrução HTML interna renderizada via JavaScript: <img src="${album.capa}" alt="${album.titulo}">
+Linha 049 | Código:         </div>
+          Explicação: Instrução HTML interna renderizada via JavaScript: </div>
+Linha 050 | Código:         <div class="polaroid-legenda">
+          Explicação: Instrução HTML interna renderizada via JavaScript: <div class="polaroid-legenda">
+Linha 051 | Código:           <span class="polaroid-titulo">${album.titulo}</span>
+          Explicação: Instrução HTML interna renderizada via JavaScript: <span class="polaroid-titulo">${album.titulo}</span>
+Linha 052 | Código:           <span class="polaroid-sub">${album.artista}</span>
+          Explicação: Instrução HTML interna renderizada via JavaScript: <span class="polaroid-sub">${album.artista}</span>
+Linha 053 | Código:         </div>
+          Explicação: Instrução HTML interna renderizada via JavaScript: </div>
+Linha 054 | Código:       </article>
+          Explicação: Instrução HTML interna renderizada via JavaScript: </article>
+Linha 055 | Código: 
+          Explicação: Linha em branco para organização e legibilidade do JavaScript.
+Linha 056 | Código:       <a href="${album.spotifyUrl}" target="_blank" rel="noopener noreferrer" class="vinil-btn" aria-label="Abrir ${album.titulo} no Spotify">
+          Explicação: Instrução HTML interna renderizada via JavaScript: <a href="${album.spotifyUrl}" target="_blank" rel="noopener noreferrer" class="vinil-btn" aria-label="Abrir ${album.titulo} no Spotify">
+Linha 057 | Código:         <div class="vinil-conjunto">
+          Explicação: Instrução HTML interna renderizada via JavaScript: <div class="vinil-conjunto">
+Linha 058 | Código:           <div class="vinil-disco" aria-hidden="true"></div>
+          Explicação: Instrução HTML interna renderizada via JavaScript: <div class="vinil-disco" aria-hidden="true"></div>
+Linha 059 | Código:           <div class="vinil-capa">
+          Explicação: Instrução HTML interna renderizada via JavaScript: <div class="vinil-capa">
+Linha 060 | Código:             <img src="${album.capa}" alt="Capa de vinil - ${album.titulo}">
+          Explicação: Instrução HTML interna renderizada via JavaScript: <img src="${album.capa}" alt="Capa de vinil - ${album.titulo}">
+Linha 061 | Código:           </div>
+          Explicação: Instrução HTML interna renderizada via JavaScript: </div>
+Linha 062 | Código:         </div>
+          Explicação: Instrução HTML interna renderizada via JavaScript: </div>
+Linha 063 | Código:         <span class="vinil-legenda">Entrar no álbum ↗</span>
+          Explicação: Instrução HTML interna renderizada via JavaScript: <span class="vinil-legenda">Entrar no álbum ↗</span>
+Linha 064 | Código:       </a>
+          Explicação: Instrução HTML interna renderizada via JavaScript: </a>
+Linha 065 | Código:     </div>
+          Explicação: Instrução HTML interna renderizada via JavaScript: </div>
+Linha 066 | Código:   `;
+          Explicação: Encerra o bloco de texto HTML injetado no contêiner.
+Linha 067 | Código: }
+          Explicação: Fecha o bloco de código JavaScript.
+Linha 068 | Código: 
+          Explicação: Linha em branco para organização e legibilidade do JavaScript.
+Linha 069 | Código: function inicializarClipes() {
+          Explicação: Declara a função que ativa o player interativo dos videoclipes na aba Clipes.
+Linha 070 | Código:   const players = document.querySelectorAll(".video-box[data-youtube-id]");
+          Explicação: Seleciona todas as caixas de vídeo que possuem um ID do YouTube.
+Linha 071 | Código:   players.forEach((box) => {
+          Explicação: Percorre cada caixa de vídeo encontrada na página.
+Linha 072 | Código:     const videoId = box.getAttribute("data-youtube-id");
+          Explicação: Lê o código identificador único do vídeo no YouTube.
+Linha 073 | Código:     const titulo = box.getAttribute("data-title") || "Clipe";
+          Explicação: Lê o título do vídeo para acessibilidade do iframe.
+Linha 074 | Código: 
+          Explicação: Linha em branco para organização e legibilidade do JavaScript.
+Linha 075 | Código:     box.addEventListener("click", () => {
+          Explicação: Adiciona o evento de clique para carregar o vídeo somente quando solicitado.
+Linha 076 | Código:       if (window.location.protocol === "file:") {
+          Explicação: Verifica se o site foi aberto localmente sem servidor (file://) para evitar bloqueio do YouTube.
+Linha 077 | Código:         window.open(`https://youtu.be/${videoId}`, "_blank", "noopener,noreferrer");
+          Explicação: Se estiver offline em file://, abre o vídeo direto no YouTube em nova aba.
+Linha 078 | Código:         return;
+          Explicação: Encerra o evento após abrir o link externo.
+Linha 079 | Código:       }
+          Explicação: Fecha o bloco de código JavaScript.
+Linha 080 | Código: 
+          Explicação: Linha em branco para organização e legibilidade do JavaScript.
+Linha 081 | Código:       const iframe = document.createElement("iframe");
+          Explicação: Cria o elemento iframe oficial de reprodução incorporada do YouTube.
+Linha 082 | Código:       iframe.src = `https://www.youtube.com/embed/${videoId}?autoplay=1&rel=0`;
+          Explicação: Define o endereço de reprodução automática do vídeo sem vídeos relacionados externos.
+Linha 083 | Código:       iframe.title = titulo;
+          Explicação: Define o atributo title do player incorporado.
+Linha 084 | Código:       iframe.setAttribute("referrerpolicy", "strict-origin-when-cross-origin");
+          Explicação: Envia a política de origem exigida pelo YouTube para evitar o Erro 153.
+Linha 085 | Código:       iframe.setAttribute("allow", "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share");
+          Explicação: Concede permissões de reprodução e autoplay ao player.
+Linha 086 | Código:       iframe.setAttribute("allowfullscreen", "");
+          Explicação: Permite que o usuário coloque o videoclipe em tela cheia.
+Linha 087 | Código: 
+          Explicação: Linha em branco para organização e legibilidade do JavaScript.
+Linha 088 | Código:       box.innerHTML = "";
+          Explicação: Limpa a miniatura e o botão '▶ Assistir' antes de inserir o player.
+Linha 089 | Código:       box.appendChild(iframe);
+          Explicação: Insere o player de vídeo ativo dentro da caixa.
+Linha 090 | Código:     }, { once: true });
+          Explicação: Garante que o clique de inicialização seja executado apenas uma vez por vídeo.
+Linha 091 | Código:   });
+          Explicação: Encerra o laço de repetição ou ouvinte de evento.
+Linha 092 | Código: }
+          Explicação: Fecha o bloco de código JavaScript.
+Linha 093 | Código: 
+          Explicação: Linha em branco para organização e legibilidade do JavaScript.
+Linha 094 | Código: document.addEventListener("DOMContentLoaded", () => {
+          Explicação: Aguarda todo o HTML carregar antes de executar as funções do site.
+Linha 095 | Código:   renderizarPaginaAlbum();
+          Explicação: Executa a renderização da página de álbum (caso esteja em album.html).
+Linha 096 | Código:   inicializarClipes();
+          Explicação: Executa a inicialização dos players de vídeo (caso esteja em clipes.html).
+Linha 097 | Código: });
+          Explicação: Encerra o laço de repetição ou ouvinte de evento.
